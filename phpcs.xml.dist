@@ -36,6 +36,6 @@
 	</rule>
 
 	<config name="minimum_wp_version" value="7.2"/>
-	<config name="testVersion" value="8.3-"/>
+	<config name="testVersion" value="8.4-"/>
 	<rule ref="PHPCompatibilityWP"/>
 </ruleset>

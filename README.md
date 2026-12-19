@@ -2,6 +2,10 @@
 
 Emma is a block-based parent theme for WordPress. It's built for full-site editing: settings and styles live in `theme.json`, templates and parts are block markup, and child themes extend it through `theme.json`, patterns and templates rather than PHP overrides.
 
+## Requirements
+
+WordPress 7.2 or later, PHP 8.4 or later.
+
 ## Structure
 
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
