@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Rule before",
+	"slug": "rule-before",
+	"blockTypes": [
+		"core/heading"
+	],
+	"styles": {
+		"border": {
+			"top": {
+				"color": "var:preset|color|gray-400",
+				"width": "1px",
+				"style": "solid"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|60"
+			}
+		}
+	}
+}

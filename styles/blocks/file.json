@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "File",
+	"slug": "file",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"css": "&::before{content:\"\";display:inline-block;width:1em;height:1em;margin-right:0.5em;vertical-align:-0.05em;background-color:currentColor;mask:var(--emma-icon-file) center/contain no-repeat;}"
+	}
+}

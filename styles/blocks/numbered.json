@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Numbered circles",
+	"slug": "numbered",
+	"blockTypes": [
+		"core/list"
+	],
+	"styles": {
+		"spacing": {
+			"padding": {
+				"left": "0"
+			}
+		},
+		"css": "list-style:none;counter-reset:emma-step;& > li{counter-increment:emma-step;position:relative;padding-left:3.25rem;margin-block:1rem;}& > li::before{content:counter(emma-step);position:absolute;left:0;top:0;width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;background:var(--wp--preset--color--gray-200);color:var(--wp--preset--color--primary);font-family:var(--wp--preset--font-family--ui);font-weight:700;font-size:var(--wp--preset--font-size--tiny);}"
+	}
+}

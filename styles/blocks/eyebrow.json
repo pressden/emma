@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Eyebrow",
+	"slug": "eyebrow",
+	"blockTypes": [
+		"core/heading",
+		"core/paragraph"
+	],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|accent"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|ui",
+			"fontWeight": "700",
+			"letterSpacing": "0.1em",
+			"textTransform": "uppercase",
+			"lineHeight": "1.4",
+			"fontSize": "var:preset|font-size|small"
+		}
+	}
+}
