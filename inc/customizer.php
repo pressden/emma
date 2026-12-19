@@ -16,7 +16,7 @@ add_action( 'customize_register', '__return_true' );
  * Add cusotmizer settings
  */
 function emma_customize_register( $wp_customize ) {
-  $wp_customize->add_section(
+	$wp_customize->add_section(
 		'emma_scripts',
 		array(
 			'priority'       => 100,
@@ -136,7 +136,7 @@ add_action( 'wp_footer', 'emma_footer_scripts' );
  * Disables automatic updates if option is selected
  */
 function emma_disabled_automatic_updates() {
-	if( get_theme_mod( 'disable_automatic_updates' ) ) {
+	if ( get_theme_mod( 'disable_automatic_updates' ) ) {
 		return true;
 	}
 	return false;
