@@ -1,0 +1,13 @@
+{
+	"name": "emma",
+	"private": true,
+	"description": "Build scripts for the Emma theme.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "sass --no-source-map --style=compressed css/theme.scss:css/theme.css assets/css:assets/css",
+		"watch": "npm run build -- --watch"
+	},
+	"devDependencies": {
+		"sass": "latest"
+	}
+}

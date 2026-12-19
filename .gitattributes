@@ -1,0 +1,15 @@
+# Normalize line endings to LF in the repo and on checkout.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary
+
+# Dev-only files stay out of `git archive` theme zips.
+/.editorconfig export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/composer.json export-ignore
+/package.json export-ignore
+/phpcs.xml.dist export-ignore
