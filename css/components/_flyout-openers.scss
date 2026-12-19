@@ -23,8 +23,8 @@ main {
 				mask-origin: content-box;
 				position: absolute;
 				background-color: currentColor;
-				-webkit-mask-image: url( /wp-content/themes/emma/assets/icons/menu-alt.svg );
-				mask-image: url( /wp-content/themes/emma/assets/icons/menu-alt.svg );
+				-webkit-mask-image: url( ../assets/icons/menu-alt.svg );
+				mask-image: url( ../assets/icons/menu-alt.svg );
 				top: 0;
 				left: 0;
 				height: 100%;
@@ -37,8 +37,8 @@ main {
 	.flyout-search-opener {
 		& > a {
 			&:before {
-				-webkit-mask-image: url( /wp-content/themes/emma/assets/icons/search.svg );
-				mask-image: url( /wp-content/themes/emma/assets/icons/search.svg );
+				-webkit-mask-image: url( ../assets/icons/search.svg );
+				mask-image: url( ../assets/icons/search.svg );
 			}
 		}
 	}
