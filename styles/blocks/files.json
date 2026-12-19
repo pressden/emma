@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Files",
+	"slug": "files",
+	"blockTypes": [
+		"core/list"
+	],
+	"styles": {
+		"spacing": {
+			"padding": {
+				"left": "0"
+			}
+		},
+		"css": "list-style:none;& li{padding:0.75rem 0;border-bottom:1px solid var(--wp--preset--color--gray-400);}& li:first-child{border-top:1px solid var(--wp--preset--color--gray-400);}& a{text-decoration:none;}& a:hover{text-decoration:underline;}& a::before{content:\"\";display:inline-block;width:1em;height:1em;margin-right:0.5em;vertical-align:-0.05em;background-color:currentColor;mask:var(--emma-icon-file) center/contain no-repeat;}"
+	}
+}

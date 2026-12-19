@@ -11,8 +11,9 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
-- `styles/`: style variations (alternative color palettes in `styles/colors/`).
-- `inc/`: PHP for enqueues, block bindings and CSS lazy loading.
+- `styles/`: style variations: alternative color palettes in `styles/colors/`, block styles (callout, eyebrow, link lists, pills…) in `styles/blocks/`.
+- `assets/icons/`: SVG icons, registered as the "Emma" set for the Icon block and used by block styles as CSS masks.
+- `inc/`: PHP for enqueues, block bindings, icons and CSS lazy loading.
 - `css/`: SCSS sources and the compiled `theme.css`.
 
 ## Child themes
@@ -30,6 +31,8 @@ Templates, patterns and CSS only use these presets, so a child that redefines th
 A preset list in a child `theme.json` replaces the parent's list as a whole: define every slug when overriding `palette` or `fontFamilies`. Only the child's fonts are loaded. Fonts can also be installed and assigned in the Site Editor's font library, with no code.
 
 Alternative palettes live in `styles/colors/` and appear under Styles → Colors in the Site Editor. A child can replace one by shipping a file with the same name.
+
+Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way: a child file with the same name replaces the parent's.
 
 ## Development
 
