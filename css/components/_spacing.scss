@@ -31,10 +31,11 @@
 	}
 }
 
+// Flex and grid groups size their own children, so they are left out.
 .entry-content,
-.wp-block-group.has-background,
-.wp-block-group.has-border-color,
-.wp-block-group:where(.alignfull:not(.is-layout-grid)),
+.wp-block-group.has-background:not(.is-layout-flex, .is-layout-grid),
+.wp-block-group.has-border-color:not(.is-layout-flex, .is-layout-grid),
+.wp-block-group:where(.alignfull:not(.is-layout-grid, .is-layout-flex)),
 .wp-block-cover__inner-container,
 .emma-container.has-background, /* .emma-container used in various custom blocks as a replication of .wp-block-group */
 .emma-container.has-border-color {

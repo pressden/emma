@@ -12,6 +12,7 @@
 require_once get_template_directory() . '/inc/enqueues.php';
 require_once get_template_directory() . '/inc/block-bindings.php';
 require_once get_template_directory() . '/inc/css-lazy-loading.php';
+require_once get_template_directory() . '/inc/navigation.php';
 
 /**
  * Prevents posts set to noindex via Yoast SEO plugin from appearing in site search.
