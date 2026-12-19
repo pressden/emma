@@ -240,11 +240,16 @@
 					"background": true
 				}
 			}
-		}
+		},
+		"useRootPaddingAwareAlignments": true
 	},
 	"styles": {
 		"spacing": {
-			"blockGap": "2rem"
+			"blockGap": "2rem",
+			"padding": {
+				"left": "clamp(1rem, calc(8.333vw - 1.5rem), 2rem)",
+				"right": "clamp(1rem, calc(8.333vw - 1.5rem), 2rem)"
+			}
 		},
 		"color": {
 			"background": "var(--wp--preset--color--white)",
