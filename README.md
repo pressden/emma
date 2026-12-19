@@ -12,6 +12,7 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
 - `styles/`: style variations: alternative color palettes in `styles/colors/`, block styles (callout, eyebrow, link lists, pills…) in `styles/blocks/`.
+- `assets/images/`: neutral grayscale placeholder images used by patterns. A child replaces them by shipping files with the same names.
 - `assets/icons/`: SVG icons, registered as the "Emma" set for the Icon block and used by block styles as CSS masks.
 - `inc/`: PHP for enqueues, block bindings, icons, navigation and CSS lazy loading.
 - `css/`: SCSS sources and the compiled `theme.css`.
