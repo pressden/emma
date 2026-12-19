@@ -7,7 +7,7 @@ Emma is a block-based parent theme for WordPress. It's built for full-site editi
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
-- `inc/`: PHP for enqueues, shortcodes, Customizer settings and CSS lazy loading.
+- `inc/`: PHP for enqueues, shortcodes and CSS lazy loading.
 - `css/`, `assets/`: SCSS sources and compiled CSS, flyout menu/search scripts, icons.
 
 ## Child themes
