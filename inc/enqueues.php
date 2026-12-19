@@ -5,6 +5,7 @@
  * @link https://developer.wordpress.org/themes/core-concepts/including-assets/
  *
  * @since 2.4
+ * @package Emma
  */
 
 /**
@@ -36,7 +37,7 @@ add_action( 'after_setup_theme', 'emma_add_editor_styles' );
 function emma_register_flyout_menu() {
 	$theme_version = wp_get_theme( get_template() )->get( 'Version' );
 
-	wp_register_script( 'emma-flyout-early', '', array(), $theme_version, false ); // Enqueue a dummy script in head that can be used to add inline scripts
+	wp_register_script( 'emma-flyout-early', '', array(), $theme_version, false ); // Enqueue a dummy script in head that can be used to add inline scripts.
 
 	$flyout_common_stylesheet = get_template_directory_uri() . '/assets/css/flyout-common.css';
 	wp_register_style( 'emma-flyout-common', $flyout_common_stylesheet, array(), $theme_version );
@@ -47,8 +48,8 @@ function emma_register_flyout_menu() {
 
 	$flyout_early_file = get_template_directory() . '/assets/js/flyout-early.js';
 	if ( file_exists( $flyout_early_file ) ) {
-		$flyout_early_inline = file_get_contents( $flyout_early_file );
-		wp_add_inline_script( 'emma-flyout-early', $flyout_early_inline ); // Add inline script to the head dependency
+		$flyout_early_inline = file_get_contents( $flyout_early_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+		wp_add_inline_script( 'emma-flyout-early', $flyout_early_inline ); // Add inline script to the head dependency.
 	}
 
 	$flyout_common_js = get_template_directory_uri() . '/assets/js/flyout-common.js';

@@ -5,6 +5,7 @@
  * @link https://developer.wordpress.org/themes/customize-api/
  *
  * @since 0.1
+ * @package Emma
  */
 
 /**
@@ -13,7 +14,9 @@
 add_action( 'customize_register', '__return_true' );
 
 /**
- * Add cusotmizer settings
+ * Add Customizer settings.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer instance.
  */
 function emma_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
