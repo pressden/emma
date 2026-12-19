@@ -39,6 +39,8 @@ Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way:
 
 The default header has one menu and a search toggle. `Header with utility bar and split navigation` (in the header part's pattern list) adds a utility menu with a call to action and a second menu behind a divider, and sticks to the top of the screen. Any header becomes sticky by setting its outer group's position to sticky.
 
+`settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`: put every link in the overlay menu.
+
 ## Archives and search
 
 The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
@@ -46,8 +48,6 @@ The blog and archive templates share one post list (`patterns/hidden-post-list.p
 ## Accordions
 
 Emma styles the core Accordion block (WordPress 6.9+) and no longer supports the emma-faq plugin's block. Every accordion gets thin rules between items, the h3 heading style and a chevron that turns up when an item is open; the Panel style adds a gray background and border. Patterns: `Questions and answers` and `Accordion panel`.
-
-`settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`: put every link in the overlay menu.
 
 ## Development
 
