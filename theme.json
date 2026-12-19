@@ -273,6 +273,20 @@
 				"color": {
 					"text": "var(--wp--preset--color--gray-400)"
 				}
+			},
+			"core/post-title": {
+				"elements": {
+					"link": {
+						"color": {
+							"text": "inherit"
+						},
+						":hover": {
+							"color": {
+								"text": "inherit"
+							}
+						}
+					}
+				}
 			}
 		},
 		"elements": {
