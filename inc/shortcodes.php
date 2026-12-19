@@ -12,30 +12,12 @@
  * Register the theme's shortcodes.
  */
 function emma_add_shortcodes() {
-	add_shortcode( 'year', 'emma_year_shortcode' );
-	add_shortcode( 'site_name', 'emma_site_name_shortcode' );
 	add_shortcode( 'flyout_search', 'emma_search_menu_shortcode' );
 	add_shortcode( 'flyout_menu', 'emma_flyout_menu_shortcode' );
 }
 add_action( 'init', 'emma_add_shortcodes' );
 
-/**
- * [year]: the current year in the site's timezone.
- *
- * @return string
- */
-function emma_year_shortcode() {
-	return esc_html( wp_date( 'Y' ) );
-}
 
-/**
- * [site_name]: the site title.
- *
- * @return string
- */
-function emma_site_name_shortcode() {
-	return esc_html( get_bloginfo( 'name' ) );
-}
 
 /**
  * [flyout_search]: the flyout search panel.

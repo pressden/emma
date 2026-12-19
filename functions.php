@@ -10,6 +10,7 @@
 
 // Theme modules.
 require_once get_template_directory() . '/inc/enqueues.php';
+require_once get_template_directory() . '/inc/block-bindings.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
 require_once get_template_directory() . '/inc/css-lazy-loading.php';
 
