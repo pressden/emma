@@ -3,32 +3,32 @@
  * CSS Lazy Loading
  *
  * @since 2.5
+ * @package Emma
  */
 
 /**
- * Lazy load CSS for configured stylesheet handles
+ * Lazy load CSS for configured stylesheet handles.
  *
- * @param string $html  The link tag HTML for the stylesheet
- * @param string $handle The stylesheet handle
- * @param string $href   The stylesheet URL
- * @param string $media  The media attribute value
+ * @param string $html   The link tag HTML for the stylesheet.
+ * @param string $handle The stylesheet handle.
+ * @return string The link tag HTML.
  */
-function emma_lazy_load_stylesheets( $html, $handle, $href, $media ) {
+function emma_lazy_load_stylesheets( $html, $handle ) {
 	$lazy_handles = apply_filters( 'emma_lazy_load_css_handles', array() );
 
-	// Early return if no handles are specified or current handle isn't in the list
+	// Early return if no handles are specified or current handle isn't in the list.
 	if ( empty( $lazy_handles ) || ! in_array( $handle, $lazy_handles, true ) ) {
 		return $html;
 	}
 
-	// Replace the media attribute and add onload for lazy loading
+	// Replace the media attribute and add onload for lazy loading.
 	$html = str_replace(
 		"media='all'",
 		"media='print' onload=\"this.media='all'; this.onload=null;\"",
 		$html
 	);
 
-	// Fallback if media attribute is different or missing
+	// Fallback if media attribute is different or missing.
 	if ( strpos( $html, 'onload=' ) === false ) {
 		$html = str_replace(
 			' />',
@@ -39,7 +39,7 @@ function emma_lazy_load_stylesheets( $html, $handle, $href, $media ) {
 
 	return $html;
 }
-add_filter( 'style_loader_tag', 'emma_lazy_load_stylesheets', 10, 4 );
+add_filter( 'style_loader_tag', 'emma_lazy_load_stylesheets', 10, 2 );
 
 /**
  * Prevent WordPress from inlining CSS for specified block handles by removing the 'path' from the style's extra data.
@@ -49,24 +49,24 @@ add_filter( 'style_loader_tag', 'emma_lazy_load_stylesheets', 10, 4 );
 function emma_prevent_block_css_inlining() {
 	$lazy_handles = apply_filters( 'emma_lazy_load_css_handles', array() );
 
-	// Early return if no handles are specified
+	// Early return if no handles are specified.
 	if ( empty( $lazy_handles ) ) {
 		return;
 	}
 
 	foreach ( $lazy_handles as $handle ) {
-		// Get the registered style object
+		// Get the registered style object.
 		$style = wp_styles()->query( $handle, 'registered' );
 		if ( ! $style ) {
 			continue;
 		}
 
 		// Remove the 'path' property to prevent inlining
-		// WordPress checks for this path to determine if it should inline the CSS
+		// WordPress checks for this path to determine if it should inline the CSS.
 		unset( $style->extra['path'] );
 
 		// The CSS will now always be loaded as a <link> tag regardless of size
-		// and regardless of your styles_inline_size_limit setting
+		// and regardless of your styles_inline_size_limit setting.
 	}
 }
 add_action( 'wp_enqueue_scripts', 'emma_prevent_block_css_inlining', PHP_INT_MAX );
@@ -74,13 +74,13 @@ add_action( 'wp_enqueue_scripts', 'emma_prevent_block_css_inlining', PHP_INT_MAX
 /**
  * Get the contents of an enqueued stylesheet
  *
- * @param string $handle The handle of the stylesheet to get the contents of
+ * @param string $handle The handle of the stylesheet to get the contents of.
  * @return string|false The contents of the stylesheet or false if it doesn't exist
  */
 function emma_get_enqueued_stylesheet_contents( $handle ) {
 	global $wp_styles;
 
-	// Check if the style is registered
+	// Check if the style is registered.
 	if ( ! isset( $wp_styles->registered[ $handle ] ) ) {
 		return false;
 	}
@@ -110,7 +110,7 @@ function emma_get_enqueued_stylesheet_contents( $handle ) {
 /**
  * Lazy load a stylesheet
  *
- * @param string $handle The handle of the stylesheet to lazy load
+ * @param string $handle The handle of the stylesheet to lazy load.
  */
 function emma_lazy_load_stylesheet( $handle ) {
 	add_filter(
@@ -127,7 +127,7 @@ function emma_lazy_load_stylesheet( $handle ) {
  * Lazy load and inline a stylesheet
  * Useful if you want to prevent render blocking, but cache the stylesheet for other pages that will load it normally
  *
- * @param string $handle The handle of the stylesheet to lazy load and inline
+ * @param string $handle The handle of the stylesheet to lazy load and inline.
  */
 function emma_lazy_load_and_inline_stylesheet( $handle ) {
 	$contents = emma_get_enqueued_stylesheet_contents( $handle );

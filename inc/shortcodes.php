@@ -4,7 +4,12 @@
  *
  * @link https://developer.wordpress.org/plugins/shortcodes/
  *
+ * @package Emma
  * @since 0.1
+ */
+
+/**
+ * Register the theme's shortcodes.
  */
 function emma_add_shortcodes() {
 	add_shortcode( 'year', 'emma_year_shortcode' );
@@ -14,15 +19,30 @@ function emma_add_shortcodes() {
 }
 add_action( 'init', 'emma_add_shortcodes' );
 
+/**
+ * [year]: the current year in the site's timezone.
+ *
+ * @return string
+ */
 function emma_year_shortcode() {
 	return esc_html( wp_date( 'Y' ) );
 }
 
+/**
+ * [site_name]: the site title.
+ *
+ * @return string
+ */
 function emma_site_name_shortcode() {
 	return esc_html( get_bloginfo( 'name' ) );
 }
 
-function emma_search_menu_shortcode( $atts = array() ) {
+/**
+ * [flyout_search]: the flyout search panel.
+ *
+ * @return string Rendered markup.
+ */
+function emma_search_menu_shortcode() {
 	wp_enqueue_script( 'emma-flyout-search' );
 	ob_start();
 	wp_print_styles( 'emma-flyout-search' );
@@ -42,6 +62,15 @@ function emma_search_menu_shortcode( $atts = array() ) {
 	return do_blocks( ob_get_clean() );
 }
 
+/**
+ * [flyout_menu]: the flyout navigation panel.
+ *
+ * Attributes: `menus` and `secondary_menus`, comma-separated wp_navigation post IDs.
+ * Without `menus`, every published navigation menu is included.
+ *
+ * @param array|string $atts Shortcode attributes.
+ * @return string Rendered markup.
+ */
 function emma_flyout_menu_shortcode( $atts = array() ) {
 	$atts      = array_change_key_case( (array) $atts, CASE_LOWER );
 	$menu_atts = shortcode_atts(
@@ -130,6 +159,12 @@ function emma_flyout_menu_shortcode( $atts = array() ) {
 	return ob_get_clean();
 }
 
+/**
+ * Print navigation blocks as nested flyout menu items.
+ *
+ * @param array  $menu_array       Parsed blocks from a wp_navigation post.
+ * @param string $parent_menu_name Label for the submenu's back button.
+ */
 function emma_menu_output( $menu_array, $parent_menu_name ) {
 	foreach ( $menu_array as $menu_item ) {
 		$block_name = $menu_item['blockName'] ?? '';
