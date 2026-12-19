@@ -86,19 +86,25 @@ function emma_get_enqueued_stylesheet_contents( $handle ) {
 	}
 
 	$style = $wp_styles->registered[ $handle ];
-	$src   = $style->src;
+	$src   = strtok( $style->src, '?' );
 
-	// Convert URL to file path
-	if ( strpos( $src, home_url() ) === 0 ) {
-		$relative_path = str_replace( home_url(), '', $src );
-		$file_path     = ABSPATH . ltrim( $relative_path, '/' );
-
-		if ( file_exists( $file_path ) && is_readable( $file_path ) ) {
-			return file_get_contents( $file_path );
-		}
+	// Map the URL to a file. Content URL first, so moved wp-content and subdirectory installs work.
+	$file_path = '';
+	if ( str_starts_with( $src, content_url() ) ) {
+		$file_path = WP_CONTENT_DIR . substr( $src, strlen( content_url() ) );
+	} elseif ( str_starts_with( $src, home_url() ) ) {
+		$file_path = ABSPATH . ltrim( substr( $src, strlen( home_url() ) ), '/' );
 	}
 
-	return false;
+	if ( ! $file_path || ! is_readable( $file_path ) ) {
+		return false;
+	}
+
+	$contents = file_get_contents( $file_path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+
+	// Relative url() paths are written for the stylesheet's location; make them absolute once inlined.
+	$base = trailingslashit( dirname( $src ) );
+	return preg_replace( '#url\(\s*([\'"]?)(?![a-z]+:|/|\#)#i', 'url($1' . $base, $contents );
 }
 
 /**
@@ -130,4 +136,3 @@ function emma_lazy_load_and_inline_stylesheet( $handle ) {
 	}
 	emma_lazy_load_stylesheet( $handle );
 }
-add_action( 'wp_enqueue_scripts', 'emma_lazy_load_and_inline_stylesheet', 10, 1 );

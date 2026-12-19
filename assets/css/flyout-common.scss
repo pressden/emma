@@ -47,8 +47,8 @@ body {
 	margin-left: auto;
 
 	&:before {
-		-webkit-mask-image: url( /wp-content/themes/emma/assets/icons/no-alt.svg );
-		mask-image: url( /wp-content/themes/emma/assets/icons/no-alt.svg );
+		-webkit-mask-image: url( ../icons/no-alt.svg );
+		mask-image: url( ../icons/no-alt.svg );
 		left: 0;
 		width: 100%;
 		padding: 0.5rem 0;

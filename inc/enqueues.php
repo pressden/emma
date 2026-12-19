@@ -14,7 +14,7 @@ function emma_enqueue_frontend() {
 	$theme_version = wp_get_theme( get_template() )->get( 'Version' );
 
 	$stylesheet = get_template_directory_uri() . '/css/theme.css';
-	wp_enqueue_style( 'emma', $stylesheet, null, $theme_version );
+	wp_enqueue_style( 'emma', $stylesheet, array(), $theme_version );
 
 	if ( is_front_page() ) {
 		emma_lazy_load_and_inline_stylesheet( 'emma' );
@@ -23,15 +23,12 @@ function emma_enqueue_frontend() {
 add_action( 'wp_enqueue_scripts', 'emma_enqueue_frontend' );
 
 /**
- * Enqueue backend scripts for stuff that should always get loaded
+ * Load the frontend stylesheet inside the iframed block and site editors.
  */
-function emma_enqueue_editor() {
-	$theme_version       = wp_get_theme( get_template() )->get( 'Version' );
-	$frontend_stylesheet = get_template_directory_uri() . '/css/theme.css';
-
-	wp_enqueue_style( 'emma', $frontend_stylesheet, null, $theme_version );
+function emma_add_editor_styles() {
+	add_editor_style( 'css/theme.css' );
 }
-add_action( 'enqueue_block_editor_assets', 'emma_enqueue_editor' );
+add_action( 'after_setup_theme', 'emma_add_editor_styles' );
 
 /**
  * Register flyout menu scripts and styles
@@ -42,7 +39,7 @@ function emma_register_flyout_menu() {
 	wp_register_script( 'emma-flyout-early', '', array(), $theme_version, false ); // Enqueue a dummy script in head that can be used to add inline scripts
 
 	$flyout_common_stylesheet = get_template_directory_uri() . '/assets/css/flyout-common.css';
-	wp_register_style( 'emma-flyout-common', $flyout_common_stylesheet, null, $theme_version );
+	wp_register_style( 'emma-flyout-common', $flyout_common_stylesheet, array(), $theme_version );
 	$flyout_menu_stylesheet = get_template_directory_uri() . '/assets/css/flyout-menu.css';
 	wp_register_style( 'emma-flyout-menu', $flyout_menu_stylesheet, array( 'emma-flyout-common' ), $theme_version );
 	$flyout_search_stylesheet = get_template_directory_uri() . '/assets/css/flyout-search.css';

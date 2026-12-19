@@ -15,11 +15,11 @@ function emma_add_shortcodes() {
 add_action( 'init', 'emma_add_shortcodes' );
 
 function emma_year_shortcode() {
-	return date_i18n( 'Y' );
+	return esc_html( wp_date( 'Y' ) );
 }
 
 function emma_site_name_shortcode() {
-	return get_option( 'blogname' );
+	return esc_html( get_bloginfo( 'name' ) );
 }
 
 function emma_search_menu_shortcode( $atts = array() ) {
@@ -33,15 +33,14 @@ function emma_search_menu_shortcode( $atts = array() ) {
 	<div id="flyout-search" style="transform: translateY( -100% ); display: none;" class="wp-block-group flyout-search has-white-background-color has-background">
 	<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"left"}} -->
 	<div class="wp-block-group">
-		<!-- wp:search {"label":"","showLabel":false,"placeholder":"Search","buttonText":"Search","buttonUseIcon":true} /-->
-		<button class="flyout-search-closer close-icon"><span class="screen-reader-text">Close Menu</span></button>
+		<!-- wp:search {"label":"<?php echo esc_attr__( 'Search', 'emma' ); ?>","showLabel":false,"placeholder":"<?php echo esc_attr__( 'Search', 'emma' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'emma' ); ?>","buttonUseIcon":true} /-->
+		<button class="flyout-search-closer close-icon"><span class="screen-reader-text"><?php esc_html_e( 'Close Search', 'emma' ); ?></span></button>
 	</div><!-- /wp:group -->
 	</div><!-- /wp:group -->
 
 	<?php
 	return do_blocks( ob_get_clean() );
 }
-add_shortcode( 'flyout_search', 'emma_search_menu_shortcode' );
 
 function emma_flyout_menu_shortcode( $atts = array() ) {
 	$atts      = array_change_key_case( (array) $atts, CASE_LOWER );
@@ -69,7 +68,7 @@ function emma_flyout_menu_shortcode( $atts = array() ) {
 	$query = new WP_Query( $args );
 
 	if ( ! $query->have_posts() ) {
-		return;
+		return '';
 	}
 
 	if ( $menu_atts['secondary_menus'] ) {
@@ -91,18 +90,16 @@ function emma_flyout_menu_shortcode( $atts = array() ) {
 
 	<div class="flyout-menu__background flyout-menu-closer focus-trap"></div>
 	<div style="transform: translateX( 100% ); display: none;" id="flyout-menu" class="flyout-menu focus-trap">
-	<button class="flyout-menu-closer close-icon"><span class="screen-reader-text">Close Menu</span></button>
+	<button class="flyout-menu-closer close-icon"><span class="screen-reader-text"><?php esc_html_e( 'Close Menu', 'emma' ); ?></span></button>
 	<div class="flyout-menu__inner-container">
 		<div class="flyout-menu__menus">
 		<div class="top-menu__inner-container menu-container">
 			<ul class="primary-menu">
-			<li><button class="flyout-menu-closer menu-back">Close Menu</button></li>
+			<li><button class="flyout-menu-closer menu-back"><?php esc_html_e( 'Close Menu', 'emma' ); ?></button></li>
 
 			<?php
-			while ( $query->have_posts() ) {
-				$query->the_post();
-				$menu_array = parse_blocks( get_the_content() );
-				emma_menu_output( $menu_array, 'Main Menu' );
+			foreach ( $query->posts as $navigation ) {
+				emma_menu_output( parse_blocks( $navigation->post_content ), __( 'Main Menu', 'emma' ) );
 			}
 			?>
 
@@ -113,10 +110,8 @@ function emma_flyout_menu_shortcode( $atts = array() ) {
 			<ul class="secondary-menu">
 
 				<?php
-				while ( $secondary_query->have_posts() ) {
-					$secondary_query->the_post();
-					$menu_array = parse_blocks( get_the_content() );
-					emma_menu_output( $menu_array, 'Main Menu' );
+				foreach ( $secondary_query->posts as $navigation ) {
+					emma_menu_output( parse_blocks( $navigation->post_content ), __( 'Main Menu', 'emma' ) );
 				}
 				?>
 

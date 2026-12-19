@@ -74,8 +74,8 @@
 		color: var( --flyout-menu--back-button-text-color );
 
 		&:before {
-			-webkit-mask-image: url( /wp-content/themes/emma/assets/icons/arrow-left-alt.svg );
-			mask-image: url( /wp-content/themes/emma/assets/icons/arrow-left-alt.svg );
+			-webkit-mask-image: url( ../icons/arrow-left-alt.svg );
+			mask-image: url( ../icons/arrow-left-alt.svg );
 			left: 1rem;
 			width: 1rem;
 		}
@@ -91,8 +91,8 @@
 			display: none;
 		}
 		&:before {
-			-webkit-mask-image: url( /wp-content/themes/emma/assets/icons/arrow-left-alt.svg );
-			mask-image: url( /wp-content/themes/emma/assets/icons/arrow-left-alt.svg );
+			-webkit-mask-image: url( ../icons/arrow-left-alt.svg );
+			mask-image: url( ../icons/arrow-left-alt.svg );
 			right: 1rem;
 			width: 1.5rem;
 			transform: rotate( 180deg );

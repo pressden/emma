@@ -16,7 +16,7 @@ require_once get_template_directory() . '/inc/css-lazy-loading.php';
  * Prevents posts set to noindex via Yoast SEO plugin from appearing in site search
  */
 function emma_remove_noindex_from_wp_search( $query ) {
-	if ( $query->is_search && ! is_admin() ) {
+	if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
 		$query->set(
 			'meta_query',
 			array(
@@ -33,9 +33,8 @@ function emma_remove_noindex_from_wp_search( $query ) {
 			)
 		);
 	}
-	return $query;
 }
-add_filter( 'pre_get_posts', 'emma_remove_noindex_from_wp_search' );
+add_action( 'pre_get_posts', 'emma_remove_noindex_from_wp_search' );
 
 /**
  * Disable WordPress emoji scripts and styles.
