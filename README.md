@@ -13,7 +13,7 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
 - `styles/`: style variations: alternative color palettes in `styles/colors/`, block styles (callout, eyebrow, link lists, pills…) in `styles/blocks/`.
 - `assets/icons/`: SVG icons, registered as the "Emma" set for the Icon block and used by block styles as CSS masks.
-- `inc/`: PHP for enqueues, block bindings, icons and CSS lazy loading.
+- `inc/`: PHP for enqueues, block bindings, icons, navigation and CSS lazy loading.
 - `css/`: SCSS sources and the compiled `theme.css`.
 
 ## Child themes
@@ -33,6 +33,12 @@ A preset list in a child `theme.json` replaces the parent's list as a whole: def
 Alternative palettes live in `styles/colors/` and appear under Styles → Colors in the Site Editor. A child can replace one by shipping a file with the same name.
 
 Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way: a child file with the same name replaces the parent's.
+
+### Header and breakpoint
+
+The default header has one menu and a search toggle. `Header with utility bar and split navigation` (in the header part's pattern list) adds a utility menu with a call to action and a second menu behind a divider, and sticks to the top of the screen. Any header becomes sticky by setting its outer group's position to sticky.
+
+`settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`: put every link in the overlay menu.
 
 ## Development
 

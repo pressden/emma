@@ -165,6 +165,10 @@
 			],
 			"textTransform": true
 		},
+		"viewport": {
+			"mobile": "600px",
+			"tablet": "1100px"
+		},
 		"spacing": {
 			"units": [
 				"rem",
