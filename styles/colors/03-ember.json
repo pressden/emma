@@ -1,0 +1,76 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Ember",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"color": "#2f3a45",
+					"name": "Primary"
+				},
+				{
+					"slug": "primary-support",
+					"color": "#eaebec",
+					"name": "Primary Support"
+				},
+				{
+					"slug": "secondary",
+					"color": "#3d6fa3",
+					"name": "Secondary"
+				},
+				{
+					"slug": "secondary-support",
+					"color": "#ecf1f6",
+					"name": "Secondary Support"
+				},
+				{
+					"slug": "accent",
+					"color": "#b8433a",
+					"name": "Accent"
+				},
+				{
+					"slug": "accent-support",
+					"color": "#f8eceb",
+					"name": "Accent Support"
+				},
+				{
+					"slug": "highlight",
+					"color": "#f4b860",
+					"name": "Highlight"
+				},
+				{
+					"slug": "white",
+					"color": "#ffffff",
+					"name": "White"
+				},
+				{
+					"slug": "gray-200",
+					"color": "#f5f5f5",
+					"name": "Gray 200"
+				},
+				{
+					"slug": "gray-400",
+					"color": "#e6e6e6",
+					"name": "Gray 400"
+				},
+				{
+					"slug": "gray-600",
+					"color": "#6b6b6b",
+					"name": "Gray 600"
+				},
+				{
+					"slug": "gray-800",
+					"color": "#333333",
+					"name": "Gray 800"
+				},
+				{
+					"slug": "black",
+					"color": "#000000",
+					"name": "Black"
+				}
+			]
+		}
+	}
+}
