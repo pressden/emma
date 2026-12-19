@@ -72,7 +72,7 @@ function emma_global_styles_supplemental_colors() {
 
 	$supplemental_css = '';
 	foreach ( $color_palette as $color ) {
-		$slug              = $color['slug'];
+		$slug              = sanitize_html_class( $color['slug'] );
 		$supplemental_css .= ".has-$slug-background-color{--bg-color:var(--wp--preset--color--$slug) !important}";
 	}
 
@@ -85,14 +85,19 @@ add_action( 'wp_enqueue_scripts', 'emma_global_styles_supplemental_colors', 100 
  */
 function emma_global_styles_menu_breakpoint() {
 	$global_styles   = wp_get_global_settings();
-	$menu_breakpoint = $global_styles['custom']['menuBreakpoint'];
+	$menu_breakpoint = $global_styles['custom']['menuBreakpoint'] ?? '';
+
+	// Only a plain CSS length can go into the media query.
+	if ( ! preg_match( '/^\d+(\.\d+)?(px|em|rem)$/', $menu_breakpoint ) ) {
+		return;
+	}
 
 	ob_start();
 	?>
 	.wp-block-navigation .flyout-menu-opener:where( :not( .show-on-desktop ) ) {
 		display: none;
 	}
-	@media screen and ( max-width: calc( <?php echo $menu_breakpoint; ?> - 1px ) ) {
+	@media screen and ( max-width: calc( <?php echo esc_html( $menu_breakpoint ); ?> - 1px ) ) {
 		.wp-block-navigation > .wp-block-navigation-item:where( :not( .show-on-mobile ):not( .flyout-menu-opener ) ) {
 		display: none;
 		}

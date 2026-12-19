@@ -137,27 +137,35 @@ function emma_flyout_menu_shortcode( $atts = array() ) {
 
 function emma_menu_output( $menu_array, $parent_menu_name ) {
 	foreach ( $menu_array as $menu_item ) {
-		if ( $menu_item['blockName'] && str_starts_with( $menu_item['blockName'], 'core/navigation' ) && ! str_contains( $menu_item['attrs']['className'] ?? '', 'flyout-menu-opener' ) ) {
-			?>
-	<li <?php echo isset( $menu_item['attrs']['className'] ) ? 'class="' . $menu_item['attrs']['className'] . '"' : ''; ?>>
-			<?php if ( $menu_item['innerBlocks'] ) { ?>
-		<details>
-		<summary><?php echo $menu_item['attrs']['label']; ?></summary>
-		<div class="submenu menu-container">
-		<div class="submenu__inner-container">
-			<ul>
-			<li><button class="menu-back"><?php echo $parent_menu_name; ?></button></li>
-			<li class="top-level-menu-item"><a href="<?php echo $menu_item['attrs']['url']; ?>"><?php echo $menu_item['attrs']['label']; ?></a></li>
-				<?php emma_menu_output( $menu_item['innerBlocks'], $menu_item['attrs']['label'] ); ?>
-			</ul>
-		</div>
-		</div>
-		</details>
-		<?php } else { ?>
-		<a href="<?php echo $menu_item['attrs']['url']; ?>" <?php echo ( $menu_item['attrs']['opensInNewTab'] ?? false ) ? 'target="_blank"' : ''; ?>><?php echo $menu_item['attrs']['label']; ?></a>
-		<?php } ?>
-	</li>
-			<?php
+		$block_name = $menu_item['blockName'] ?? '';
+		$attrs      = $menu_item['attrs'] ?? array();
+		$class_name = $attrs['className'] ?? '';
+
+		if ( ! $block_name || ! str_starts_with( $block_name, 'core/navigation' ) || str_contains( $class_name, 'flyout-menu-opener' ) ) {
+			continue;
 		}
+
+		$label = $attrs['label'] ?? '';
+		$url   = $attrs['url'] ?? '';
+		?>
+		<li<?php echo $class_name ? ' class="' . esc_attr( $class_name ) . '"' : ''; ?>>
+		<?php if ( ! empty( $menu_item['innerBlocks'] ) ) : ?>
+			<details>
+				<summary><?php echo wp_kses_post( $label ); ?></summary>
+				<div class="submenu menu-container">
+					<div class="submenu__inner-container">
+						<ul>
+							<li><button class="menu-back"><?php echo wp_kses_post( $parent_menu_name ); ?></button></li>
+							<li class="top-level-menu-item"><a href="<?php echo esc_url( $url ); ?>"><?php echo wp_kses_post( $label ); ?></a></li>
+							<?php emma_menu_output( $menu_item['innerBlocks'], $label ); ?>
+						</ul>
+					</div>
+				</div>
+			</details>
+		<?php else : ?>
+			<a href="<?php echo esc_url( $url ); ?>"<?php echo ! empty( $attrs['opensInNewTab'] ) ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo wp_kses_post( $label ); ?></a>
+		<?php endif; ?>
+		</li>
+		<?php
 	}
 }
