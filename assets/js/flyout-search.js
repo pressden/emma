@@ -1,80 +1,90 @@
-const FlyoutSearch = (function() {
-  let flyoutSearch, openers, closers, inertEls, activeOpener;
+/* global getSiblings, trapFocus, releaseFocus, flyoutSearchState:writable */
 
-  function open( triggerOpener ) {
-    if (!flyoutSearch) {
-      console.warn('Flyout search not initialized');
-      return;
-    }
+const FlyoutSearch = ( function () {
+	let flyoutSearch, openers, closers, inertEls, activeOpener;
 
-    activeOpener = triggerOpener || openers[0];
-    flyoutSearch.style.display = 'grid';
+	function open( triggerOpener ) {
+		if ( ! flyoutSearch ) {
+			// eslint-disable-next-line no-console
+			console.warn( 'Flyout search not initialized' );
+			return;
+		}
 
-    setTimeout(() => {
-      document.body.classList.add('flyout-search-open');
-    });
+		activeOpener = triggerOpener || openers[ 0 ];
+		flyoutSearch.style.display = 'grid';
 
-    openers.forEach((opener) => {
-      opener.setAttribute('aria-expanded', 'true');
-    });
+		setTimeout( () => {
+			document.body.classList.add( 'flyout-search-open' );
+		} );
 
-    trapFocus(inertEls, document.querySelector('.flyout-search-closer'));
-  }
+		openers.forEach( ( opener ) => {
+			opener.setAttribute( 'aria-expanded', 'true' );
+		} );
 
-  function close() {
-    if (!flyoutSearch) {
-      console.warn('Flyout search not initialized');
-      return;
-    }
+		trapFocus(
+			inertEls,
+			document.querySelector( '.flyout-search-closer' )
+		);
+	}
 
-    releaseFocus(inertEls, activeOpener);
-    activeOpener = null;
-    document.body.classList.remove('flyout-search-open');
+	function close() {
+		if ( ! flyoutSearch ) {
+			// eslint-disable-next-line no-console
+			console.warn( 'Flyout search not initialized' );
+			return;
+		}
 
-    openers.forEach((opener) => {
-      opener.setAttribute('aria-expanded', 'false');
-    });
-  }
+		releaseFocus( inertEls, activeOpener );
+		activeOpener = null;
+		document.body.classList.remove( 'flyout-search-open' );
 
-  function init() {
-    flyoutSearch = document.querySelector('#flyout-search');
-    if (!flyoutSearch) {
-      return;
-    }
+		openers.forEach( ( opener ) => {
+			opener.setAttribute( 'aria-expanded', 'false' );
+		} );
+	}
 
-    openers = document.querySelectorAll('.flyout-search-opener a');
-    closers = document.querySelectorAll('.flyout-search-closer');
-    inertEls = getSiblings(flyoutSearch.parentNode);
+	function init() {
+		flyoutSearch = document.querySelector( '#flyout-search' );
+		if ( ! flyoutSearch ) {
+			return;
+		}
 
-    openers.forEach((opener) => {
-      opener.setAttribute('aria-controls', 'flyout-search');
-      opener.setAttribute('aria-expanded', 'false');
-      opener.addEventListener('click', function(event) {
-        event.preventDefault();
-        open( opener );
-      });
-    });
+		openers = document.querySelectorAll( '.flyout-search-opener a' );
+		closers = document.querySelectorAll( '.flyout-search-closer' );
+		inertEls = getSiblings( flyoutSearch.parentNode );
 
-    closers.forEach((closer) => {
-      closer.addEventListener('click', function(event) {
-        event.preventDefault();
-        close();
-      });
-    });
+		openers.forEach( ( opener ) => {
+			opener.setAttribute( 'aria-controls', 'flyout-search' );
+			opener.setAttribute( 'aria-expanded', 'false' );
+			opener.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				open( opener );
+			} );
+		} );
 
-    if (typeof flyoutSearchState !== 'undefined' && flyoutSearchState === 'preopen') {
-      open();
-    }
-    flyoutSearchState = 'initialized';
-  }
+		closers.forEach( ( closer ) => {
+			closer.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				close();
+			} );
+		} );
 
-  return {
-    open,
-    close,
-    init
-  };
-})();
+		if (
+			typeof flyoutSearchState !== 'undefined' &&
+			flyoutSearchState === 'preopen'
+		) {
+			open();
+		}
+		flyoutSearchState = 'initialized';
+	}
 
-window.addEventListener('load', (event) => {
-  FlyoutSearch.init();
-});
+	return {
+		open,
+		close,
+		init,
+	};
+} )();
+
+window.addEventListener( 'load', () => {
+	FlyoutSearch.init();
+} );

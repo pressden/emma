@@ -1,8 +1,10 @@
 header,
 footer,
 main {
+
 	.flyout-menu-opener,
 	.flyout-search-opener {
+
 		> a {
 			position: relative;
 			display: block;
@@ -13,7 +15,7 @@ main {
 			white-space: nowrap;
 			overflow: hidden;
 
-			&:before {
+			&::before {
 				content: "";
 				-webkit-mask-repeat: no-repeat;
 				mask-repeat: no-repeat;
@@ -22,7 +24,7 @@ main {
 				-webkit-mask-origin: content-box;
 				mask-origin: content-box;
 				position: absolute;
-				background-color: currentColor;
+				background-color: currentcolor;
 				-webkit-mask-image: url( ../assets/icons/menu-alt.svg );
 				mask-image: url( ../assets/icons/menu-alt.svg );
 				top: 0;
@@ -35,8 +37,10 @@ main {
 	}
 
 	.flyout-search-opener {
-		& > a {
-			&:before {
+
+		> a {
+
+			&::before {
 				-webkit-mask-image: url( ../assets/icons/search.svg );
 				mask-image: url( ../assets/icons/search.svg );
 			}
