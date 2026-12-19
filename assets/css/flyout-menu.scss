@@ -1,5 +1,5 @@
 :root {
-	--flyout-menu--background-color: white;
+	--flyout-menu--background-color: #fff;
 	--flyout-menu--text-color: inherit;
 	--flyout-menu--submenu-background-color: inherit;
 	--flyout-menu--submenu-text-color: inherit;
@@ -9,6 +9,7 @@
 }
 
 .flyout-menu__background {
+
 	.flyout-menu-open & {
 		visibility: visible;
 		opacity: 1;
@@ -17,41 +18,41 @@
 
 .flyout-menu {
 	position: fixed;
-	top: var( --wp-admin--admin-bar--height, 0px );
+	top: var(--wp-admin--admin-bar--height, 0px);
 	bottom: 0;
 	right: 0;
 	width: 100%;
 	max-width: 400px;
 	margin: 0;
-	background-color: var( --flyout-menu--background-color );
-	color: var( --flyout-menu--text-color );
+	background-color: var(--flyout-menu--background-color);
+	color: var(--flyout-menu--text-color);
 	z-index: 10;
 	visibility: hidden;
-	transition: visibility 0.2s,transform 0.2s ease;
+	transition: visibility 0.2s, transform 0.2s ease;
 
 	.flyout-menu-open & {
-		transform: translateX( 0 ) !important;
+		transform: translateX(0) !important;
 		visibility: visible;
 		transition: transform 0.2s ease;
 	}
 
 	.close-icon.flyout-menu-closer {
-		color: var( --flyout-menu--close-button-text-color );
+		color: var(--flyout-menu--close-button-text-color);
 	}
 
 	.has-open-submenu {
 		visibility: hidden !important;
 	}
 
-	& ul {
+	ul {
 		list-style: none;
 		padding-left: 0;
 		margin: 0;
 	}
 
-	& a,
-	& button,
-	& summary {
+	a,
+	button,
+	summary {
 		display: block;
 		padding: 0.5rem 1rem;
 		color: inherit;
@@ -59,7 +60,7 @@
 		outline-offset: -3px;
 	}
 
-	& button {
+	button {
 		border: 0;
 		background-color: transparent;
 		width: 100%;
@@ -70,10 +71,10 @@
 		position: relative;
 		padding-left: 2.5rem;
 		font-size: 0.8em;
-		background-color: var( --flyout-menu--back-button-background-color );
-		color: var( --flyout-menu--back-button-text-color );
+		background-color: var(--flyout-menu--back-button-background-color);
+		color: var(--flyout-menu--back-button-text-color);
 
-		&:before {
+		&::before {
 			-webkit-mask-image: url( ../icons/arrow-left-alt.svg );
 			mask-image: url( ../icons/arrow-left-alt.svg );
 			left: 1rem;
@@ -81,28 +82,29 @@
 		}
 	}
 
-	& summary {
+	summary {
 		position: relative;
 		padding-right: 3rem;
 		cursor: pointer;
 
 		&::marker {
-			content: '';
+			content: "";
 			display: none;
 		}
-		&:before {
+
+		&::before {
 			-webkit-mask-image: url( ../icons/arrow-left-alt.svg );
 			mask-image: url( ../icons/arrow-left-alt.svg );
 			right: 1rem;
 			width: 1.5rem;
-			transform: rotate( 180deg );
+			transform: rotate(180deg);
 		}
 	}
 
 	.flyout-menu__inner-container {
 		display: flex;
 		flex-direction: column;
-		height: calc( 100% - 3rem );
+		height: calc(100% - 3rem);
 	}
 
 	.submenu {
@@ -111,9 +113,9 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		transform: translateX( 100% );
+		transform: translateX(100%);
 		visibility: hidden;
-		background-color: white;
+		background-color: #fff;
 		z-index: 2;
 	}
 
@@ -135,24 +137,25 @@
 	}
 
 	.submenu__inner-container {
-		background-color: var( --flyout-menu--submenu-background-color );
-		color: var( --flyout-menu--submenu-text-color );
+		background-color: var(--flyout-menu--submenu-background-color);
+		color: var(--flyout-menu--submenu-text-color);
 	}
 
-	& details[open] {
+	details[open] {
+
 		> .submenu {
 			transition: transform 0.2s ease, visibility 0.2s ease;
 		}
 
 		&.submenu-open > .submenu {
-			transform: translateX( 0 ) !important;
+			transform: translateX(0) !important;
 			visibility: visible;
 		}
 	}
 
 	.secondary-menu > li > a,
 	.secondary-menu > li > details > summary {
-		font-size: var( --wp--preset--font-size--small );
+		font-size: var(--wp--preset--font-size--small);
 		padding: 0.25rem 1rem;
 	}
 }

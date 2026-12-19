@@ -1,140 +1,162 @@
-const FlyoutMenu = (function() {
-  let flyoutMenu, summaryTags, detailsTags, backButtons, openers, closers, inertEls, activeOpener;
-  
-  function open( triggerOpener ) {
-    if (!flyoutMenu) {
-      console.warn('Flyout menu not initialized');
-      return;
-    }
+/* global getSiblings, trapFocus, releaseFocus, focusAfterAnimation, flyoutMenuState:writable */
 
-    activeOpener = triggerOpener || openers[0];
-    flyoutMenu.style.display = 'block';
+const FlyoutMenu = ( function () {
+	let flyoutMenu,
+		summaryTags,
+		detailsTags,
+		backButtons,
+		openers,
+		closers,
+		inertEls,
+		activeOpener;
 
-    setTimeout(() => {
-      document.body.classList.add('flyout-menu-open');
-    });
+	function open( triggerOpener ) {
+		if ( ! flyoutMenu ) {
+			// eslint-disable-next-line no-console
+			console.warn( 'Flyout menu not initialized' );
+			return;
+		}
 
-    openers.forEach((opener) => {
-      opener.setAttribute('aria-expanded', 'true');
-    });
+		activeOpener = triggerOpener || openers[ 0 ];
+		flyoutMenu.style.display = 'block';
 
-    trapFocus(inertEls, document.querySelector('.flyout-menu-closer.menu-back'));
-  }
-  
-  function close() {
-    if (!flyoutMenu) {
-      console.warn('Flyout menu not initialized');
-      return;
-    }
+		setTimeout( () => {
+			document.body.classList.add( 'flyout-menu-open' );
+		} );
 
-    detailsTags.forEach((detailsTag) => {
-      detailsTag.classList.remove('submenu-open');
-      setTimeout(() => {
-        detailsTag.removeAttribute('open');
-      }, 50);
-    });
+		openers.forEach( ( opener ) => {
+			opener.setAttribute( 'aria-expanded', 'true' );
+		} );
 
-    releaseFocus(inertEls, activeOpener);
-    activeOpener = null;
-    document.body.classList.remove('flyout-menu-open');
+		trapFocus(
+			inertEls,
+			document.querySelector( '.flyout-menu-closer.menu-back' )
+		);
+	}
 
-    flyoutMenu.querySelectorAll('.has-open-submenu').forEach((item) => {
-      item.classList.remove('has-open-submenu');
-    });
+	function close() {
+		if ( ! flyoutMenu ) {
+			// eslint-disable-next-line no-console
+			console.warn( 'Flyout menu not initialized' );
+			return;
+		}
 
-    openers.forEach((opener) => {
-      opener.setAttribute('aria-expanded', 'false');
-    });
-  }
-    
-  function detailsCloseDelay(detailsElement) {
-    let animationStart;
+		detailsTags.forEach( ( detailsTag ) => {
+			detailsTag.classList.remove( 'submenu-open' );
+			setTimeout( () => {
+				detailsTag.removeAttribute( 'open' );
+			}, 50 );
+		} );
 
-    const handleAnimation = (time) => {
-      if (animationStart === undefined) {
-        animationStart = time;
-      }
+		releaseFocus( inertEls, activeOpener );
+		activeOpener = null;
+		document.body.classList.remove( 'flyout-menu-open' );
 
-      const elapsedTime = time - animationStart;
+		flyoutMenu
+			.querySelectorAll( '.has-open-submenu' )
+			.forEach( ( item ) => {
+				item.classList.remove( 'has-open-submenu' );
+			} );
 
-      if (elapsedTime < 300) {
-        window.requestAnimationFrame(handleAnimation);
-      } else {
-        detailsElement.removeAttribute('open');
-      }
-    };
+		openers.forEach( ( opener ) => {
+			opener.setAttribute( 'aria-expanded', 'false' );
+		} );
+	}
 
-    window.requestAnimationFrame(handleAnimation);
-  }
-  
-  function init() {
-    flyoutMenu = document.querySelector('#flyout-menu');
-    if (!flyoutMenu) {
-      return;
-    }
+	function detailsCloseDelay( detailsElement ) {
+		let animationStart;
 
-    summaryTags = flyoutMenu.querySelectorAll('summary');
-    detailsTags = flyoutMenu.querySelectorAll('details');
-    backButtons = flyoutMenu.querySelectorAll('details .menu-back');
-    openers = document.querySelectorAll('.flyout-menu-opener a');
-    closers = document.querySelectorAll('.flyout-menu-closer');
-    inertEls = getSiblings(flyoutMenu.parentNode);
+		const handleAnimation = ( time ) => {
+			if ( animationStart === undefined ) {
+				animationStart = time;
+			}
 
-    openers.forEach((opener) => {
-      opener.setAttribute('aria-controls', 'flyout-menu');
-      opener.setAttribute('aria-expanded', 'false');
-      opener.addEventListener('click', function(event) {
-        event.preventDefault();
-        open( opener );
-      });
-    });
+			const elapsedTime = time - animationStart;
 
-    closers.forEach((closer) => {
-      closer.addEventListener('click', function(event) {
-        event.preventDefault();
-        close();
-      });
-    });
+			if ( elapsedTime < 300 ) {
+				window.requestAnimationFrame( handleAnimation );
+			} else {
+				detailsElement.removeAttribute( 'open' );
+			}
+		};
 
-    summaryTags.forEach((summaryTag) => {
-      summaryTag.addEventListener('click', () => {
-        let detailsElement = summaryTag.closest('details');
-        let parentMenu = detailsElement.closest('.menu-container');
+		window.requestAnimationFrame( handleAnimation );
+	}
 
-        setTimeout(() => {
-          detailsElement.classList.add('submenu-open');
-          parentMenu.classList.add('has-open-submenu');
-          focusAfterAnimation(flyoutMenu, detailsElement.querySelector('.menu-back'));
-        }, 50);
-      });
-    });
+	function init() {
+		flyoutMenu = document.querySelector( '#flyout-menu' );
+		if ( ! flyoutMenu ) {
+			return;
+		}
 
-    backButtons.forEach((backButton) => {
-      backButton.addEventListener('click', () => {
-        let detailsElement = backButton.closest('details');
-        detailsElement.classList.remove('submenu-open');
+		summaryTags = flyoutMenu.querySelectorAll( 'summary' );
+		detailsTags = flyoutMenu.querySelectorAll( 'details' );
+		backButtons = flyoutMenu.querySelectorAll( 'details .menu-back' );
+		openers = document.querySelectorAll( '.flyout-menu-opener a' );
+		closers = document.querySelectorAll( '.flyout-menu-closer' );
+		inertEls = getSiblings( flyoutMenu.parentNode );
 
-        let parentMenu = detailsElement.closest('.menu-container');
-        parentMenu.classList.remove('has-open-submenu');
+		openers.forEach( ( opener ) => {
+			opener.setAttribute( 'aria-controls', 'flyout-menu' );
+			opener.setAttribute( 'aria-expanded', 'false' );
+			opener.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				open( opener );
+			} );
+		} );
 
-        detailsCloseDelay(detailsElement);
-        focusAfterAnimation(flyoutMenu, detailsElement.querySelector('summary'));
-      });
-    });
+		closers.forEach( ( closer ) => {
+			closer.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				close();
+			} );
+		} );
 
-    if( flyoutMenuState == 'preopen' ) {
-      open();
-    }
-    flyoutMenuState = 'initialized';
-  }
-  
-  return {
-    open,
-    close,
-    init
-  };
-})();
+		summaryTags.forEach( ( summaryTag ) => {
+			summaryTag.addEventListener( 'click', () => {
+				const detailsElement = summaryTag.closest( 'details' );
+				const parentMenu = detailsElement.closest( '.menu-container' );
 
-window.addEventListener('load', (event) => {
-  FlyoutMenu.init();
-});
+				setTimeout( () => {
+					detailsElement.classList.add( 'submenu-open' );
+					parentMenu.classList.add( 'has-open-submenu' );
+					focusAfterAnimation(
+						flyoutMenu,
+						detailsElement.querySelector( '.menu-back' )
+					);
+				}, 50 );
+			} );
+		} );
+
+		backButtons.forEach( ( backButton ) => {
+			backButton.addEventListener( 'click', () => {
+				const detailsElement = backButton.closest( 'details' );
+				detailsElement.classList.remove( 'submenu-open' );
+
+				const parentMenu = detailsElement.closest( '.menu-container' );
+				parentMenu.classList.remove( 'has-open-submenu' );
+
+				detailsCloseDelay( detailsElement );
+				focusAfterAnimation(
+					flyoutMenu,
+					detailsElement.querySelector( 'summary' )
+				);
+			} );
+		} );
+
+		if ( flyoutMenuState === 'preopen' ) {
+			open();
+		}
+		flyoutMenuState = 'initialized';
+	}
+
+	return {
+		open,
+		close,
+		init,
+	};
+} )();
+
+window.addEventListener( 'load', () => {
+	FlyoutMenu.init();
+} );
