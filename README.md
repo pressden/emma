@@ -47,7 +47,7 @@ The blog and archive templates share one post list (`patterns/hidden-post-list.p
 
 ## Accordions
 
-Emma styles the core Accordion block (WordPress 6.9+) and no longer supports the emma-faq plugin's block. Every accordion gets thin rules between items, the h3 heading style and a chevron that turns up when an item is open; the Panel style adds a gray background and border. Patterns: `Questions and answers` and `Accordion panel`.
+Emma styles the core Accordion block and no longer supports the emma-faq plugin's block. Every accordion gets thin rules between items, the h3 heading style and a chevron that turns up when an item is open; the Panel style adds a gray background and border. Patterns: `Questions and answers` and `Accordion panel`.
 
 ## Development
 
