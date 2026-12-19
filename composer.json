@@ -3,6 +3,9 @@
 	"description": "Emma, a block-based parent theme for WordPress.",
 	"type": "wordpress-theme",
 	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.4"
+	},
 	"require-dev": {
 		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
 		"phpcompatibility/phpcompatibility-wp": "*",
