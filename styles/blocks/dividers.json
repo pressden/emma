@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Dividers",
+	"slug": "dividers",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"css": "&{overflow:hidden;}& > *{box-shadow:-1px 0 0 color-mix(in srgb, currentColor 30%, transparent),0 -1px 0 color-mix(in srgb, currentColor 30%, transparent);}"
+	}
+}

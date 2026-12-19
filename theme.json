@@ -321,6 +321,9 @@
 					"color": {
 						"background": "var(--wp--preset--color--primary)",
 						"text": "var(--wp--preset--color--white)"
+					},
+					"typography": {
+						"textDecoration": "underline"
 					}
 				}
 			},
