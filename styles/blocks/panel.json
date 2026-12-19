@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Panel",
+	"slug": "panel",
+	"blockTypes": [
+		"core/accordion"
+	],
+	"styles": {
+		"css": "&{padding:0 var(--wp--preset--spacing--50);border:1px solid var(--wp--preset--color--gray-400);background:var(--wp--preset--color--gray-200);}& > .wp-block-accordion-item:first-child{border-top:0 !important;}& > .wp-block-accordion-item:last-child{border-bottom:0 !important;}"
+	}
+}

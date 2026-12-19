@@ -220,11 +220,6 @@
 			]
 		},
 		"blocks": {
-			"emma/faq": {
-				"color": {
-					"background": true
-				}
-			},
 			"core/group": {
 				"color": {
 					"background": true
@@ -287,6 +282,9 @@
 						}
 					}
 				}
+			},
+			"core/accordion": {
+				"css": "& > .wp-block-accordion-item{margin:0;border-top:1px solid var(--wp--preset--color--gray-400);}& > .wp-block-accordion-item:last-child{border-bottom:1px solid var(--wp--preset--color--gray-400);}& .wp-block-accordion-heading{margin:0;}& .wp-block-accordion-heading__toggle{gap:1rem;padding:1.25rem 0;}& .wp-block-accordion-panel{margin-block-start:0;padding-bottom:1.5rem;}& .wp-block-accordion-heading__toggle-icon{width:0.9rem;height:0.9rem;font-size:0;background:var(--wp--preset--color--secondary);-webkit-mask:var(--emma-icon-chevron-right) center/contain no-repeat;mask:var(--emma-icon-chevron-right) center/contain no-repeat;transform:none !important;}& .wp-block-accordion-item.is-open > .wp-block-accordion-heading .wp-block-accordion-heading__toggle-icon{transform:rotate(-90deg) !important;}"
 			}
 		},
 		"elements": {
