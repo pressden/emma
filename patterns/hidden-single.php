@@ -20,5 +20,3 @@
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->
-
-<!-- wp:template-part {"slug":"flyout-menu","area":"uncategorized"} /-->
