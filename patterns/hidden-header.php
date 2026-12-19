@@ -3,7 +3,7 @@
  * Title: Header
  * Slug: emma/hidden-header
  * Inserter: no
- * Description: The header template part: a sitewide alert bar and the site title.
+ * Description: The header template part: a sitewide alert bar, then the site title, navigation and an expanding search field.
  *
  * @package Emma
  * @since 3.0.0
@@ -17,7 +17,13 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background has-link-color"><!-- wp:site-title {"textAlign":"center"} /--></div>
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Header Row', 'Name of the header row group', 'emma' ); ?>"},"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}},"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var(--layout-spacer-x)","right":"var(--layout-spacer-x)"}}},"backgroundColor":"primary","textColor":"white","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background has-link-color" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--layout-spacer-x);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--layout-spacer-x)"><!-- wp:site-title {"level":0} /-->
+
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Navigation and Search', 'Name of the group holding the navigation and search', 'emma' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
+<div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","layout":{"type":"flex","justifyContent":"right","flexWrap":"nowrap"},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'emma' ); ?>"} /-->
+
+<!-- wp:search {"label":"<?php esc_attr_e( 'Search', 'emma' ); ?>","showLabel":false,"placeholder":"<?php esc_attr_e( 'Search', 'emma' ); ?>","buttonText":"<?php esc_attr_e( 'Search', 'emma' ); ?>","buttonPosition":"button-only","buttonUseIcon":true} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

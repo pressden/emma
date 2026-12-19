@@ -3,15 +3,14 @@
 	"settings": {
 		"appearanceTools": true,
 		"custom": {
-			"buttonBackgroundColor": "var(--wp--preset--color--primary)",
-			"menuBreakpoint": "1100px"
+			"buttonBackgroundColor": "var(--wp--preset--color--primary)"
 		},
 		"color": {
 			"background": false,
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"customGradient": false,
-			"gradients":[],
+			"gradients": [],
 			"palette": [
 				{
 					"slug": "primary",
@@ -204,22 +203,22 @@
 			},
 			"core/group": {
 				"color": {
-						"background": true
+					"background": true
 				}
 			},
 			"core/cover": {
 				"color": {
-						"background": true
+					"background": true
 				}
 			},
 			"core/button": {
 				"color": {
-						"background": true
+					"background": true
 				}
 			},
 			"core/separator": {
 				"color": {
-						"background": true
+					"background": true
 				}
 			}
 		}
@@ -234,7 +233,7 @@
 		},
 		"typography": {
 			"fontSize": "var(--wp--preset--font-size--normal)",
-			"fontFamily":"var(--wp--preset--font-family--sans-serif)",
+			"fontFamily": "var(--wp--preset--font-family--sans-serif)",
 			"lineHeight": "1.5"
 		},
 		"blocks": {
@@ -298,5 +297,22 @@
 				}
 			}
 		}
-	}
+	},
+	"templateParts": [
+		{
+			"area": "header",
+			"name": "header",
+			"title": "Header"
+		},
+		{
+			"area": "footer",
+			"name": "footer",
+			"title": "Footer"
+		},
+		{
+			"area": "navigation-overlay",
+			"name": "navigation-overlay",
+			"title": "Navigation Overlay"
+		}
+	]
 }

@@ -8,7 +8,7 @@ Emma is a block-based parent theme for WordPress. It's built for full-site editi
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
 - `inc/`: PHP for enqueues, shortcodes, Customizer settings and CSS lazy loading.
-- `css/`, `assets/`: SCSS sources and compiled CSS, flyout menu/search scripts, icons.
+- `css/`: SCSS sources and the compiled `theme.css`.
 
 ## Child themes
 
@@ -20,7 +20,7 @@ Requires PHP, Composer and Node.
 
 ```sh
 composer install   # PHP coding standards (WPCS + PHPCompatibility)
-npm install        # Sass and the WordPress JS/CSS linters
+npm install        # Sass and the WordPress CSS linter
 ```
 
 | Command | What it does |
@@ -29,8 +29,8 @@ npm install        # Sass and the WordPress JS/CSS linters
 | `npm run watch` | Rebuild CSS on change. |
 | `composer lint` | Check PHP against the WordPress coding standards. |
 | `composer lint:fix` | Fix what can be fixed automatically. |
-| `npm run lint` | Check JS and SCSS against the WordPress standards. |
-| `npm run format` | Format JS and SCSS. |
+| `npm run lint` | Check SCSS against the WordPress standards. |
+| `npm run format` | Format SCSS. |
 
 Work happens on `test`; changes go in through pull requests against it, then get promoted to `prod`.
 

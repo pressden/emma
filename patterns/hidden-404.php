@@ -29,5 +29,3 @@ echo wp_kses_post( sprintf( __( 'Hit the back button to go back or <a href="%s">
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","area":"footer","tagName":"footer"} /-->
-
-<!-- wp:template-part {"slug":"flyout-menu","area":"uncategorized"} /-->

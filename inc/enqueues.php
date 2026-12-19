@@ -32,36 +32,6 @@ function emma_add_editor_styles() {
 add_action( 'after_setup_theme', 'emma_add_editor_styles' );
 
 /**
- * Register flyout menu scripts and styles
- */
-function emma_register_flyout_menu() {
-	$theme_version = wp_get_theme( get_template() )->get( 'Version' );
-
-	wp_register_script( 'emma-flyout-early', '', array(), $theme_version, false ); // Enqueue a dummy script in head that can be used to add inline scripts.
-
-	$flyout_common_stylesheet = get_template_directory_uri() . '/assets/css/flyout-common.css';
-	wp_register_style( 'emma-flyout-common', $flyout_common_stylesheet, array(), $theme_version );
-	$flyout_menu_stylesheet = get_template_directory_uri() . '/assets/css/flyout-menu.css';
-	wp_register_style( 'emma-flyout-menu', $flyout_menu_stylesheet, array( 'emma-flyout-common' ), $theme_version );
-	$flyout_search_stylesheet = get_template_directory_uri() . '/assets/css/flyout-search.css';
-	wp_register_style( 'emma-flyout-search', $flyout_search_stylesheet, array( 'emma-flyout-common' ), $theme_version );
-
-	$flyout_early_file = get_template_directory() . '/assets/js/flyout-early.js';
-	if ( file_exists( $flyout_early_file ) ) {
-		$flyout_early_inline = file_get_contents( $flyout_early_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
-		wp_add_inline_script( 'emma-flyout-early', $flyout_early_inline ); // Add inline script to the head dependency.
-	}
-
-	$flyout_common_js = get_template_directory_uri() . '/assets/js/flyout-common.js';
-	wp_register_script( 'emma-flyout-common', $flyout_common_js, array(), $theme_version, true );
-	$flyout_menu_js = get_template_directory_uri() . '/assets/js/flyout-menu.js';
-	wp_register_script( 'emma-flyout-menu', $flyout_menu_js, array( 'emma-flyout-common', 'emma-flyout-early' ), $theme_version, true );
-	$flyout_search_js = get_template_directory_uri() . '/assets/js/flyout-search.js';
-	wp_register_script( 'emma-flyout-search', $flyout_search_js, array( 'emma-flyout-common', 'emma-flyout-early' ), $theme_version, true );
-}
-add_action( 'init', 'emma_register_flyout_menu' );
-
-/**
  * Iterate through color palette defined in theme.json and output additional styles for theme
  */
 function emma_global_styles_supplemental_colors() {
@@ -77,35 +47,3 @@ function emma_global_styles_supplemental_colors() {
 	wp_add_inline_style( 'global-styles', $supplemental_css );
 }
 add_action( 'wp_enqueue_scripts', 'emma_global_styles_supplemental_colors', 100 );
-
-/**
- * Look for menu breakpoint in theme.json and, if it exists, output appropriate CSS
- */
-function emma_global_styles_menu_breakpoint() {
-	$global_styles   = wp_get_global_settings();
-	$menu_breakpoint = $global_styles['custom']['menuBreakpoint'] ?? '';
-
-	// Only a plain CSS length can go into the media query.
-	if ( ! preg_match( '/^\d+(\.\d+)?(px|em|rem)$/', $menu_breakpoint ) ) {
-		return;
-	}
-
-	ob_start();
-	?>
-	.wp-block-navigation .flyout-menu-opener:where( :not( .show-on-desktop ) ) {
-		display: none;
-	}
-	@media screen and ( max-width: calc( <?php echo esc_html( $menu_breakpoint ); ?> - 1px ) ) {
-		.wp-block-navigation > .wp-block-navigation-item:where( :not( .show-on-mobile ):not( .flyout-menu-opener ) ) {
-		display: none;
-		}
-		.wp-block-navigation .flyout-menu-opener {
-		display: block;
-		}
-	}
-	<?php
-	$supplemental_css = ob_get_clean();
-
-	wp_add_inline_style( 'global-styles', $supplemental_css );
-}
-add_action( 'wp_enqueue_scripts', 'emma_global_styles_menu_breakpoint', 100 );
