@@ -12,6 +12,8 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
 - `inc/`: PHP for enqueues, block bindings and CSS lazy loading.
+
+Site behavior that isn't presentation (emoji removal, excluding Yoast noindex posts from search) lives in the companion plugin, [Emma Essentials](https://github.com/pressden/emma-essentials).
 - `css/`: SCSS sources and the compiled `theme.css`.
 
 ## Child themes
