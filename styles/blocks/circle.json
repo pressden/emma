@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Circle",
+	"slug": "circle",
+	"blockTypes": [
+		"core/image",
+		"core/avatar",
+		"core/post-featured-image"
+	],
+	"styles": {
+		"css": "& img{aspect-ratio:1;object-fit:cover;border-radius:50%;}"
+	}
+}

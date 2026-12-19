@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "External",
+	"slug": "external",
+	"blockTypes": [
+		"core/button"
+	],
+	"styles": {
+		"css": "&::after{content:\"\";display:inline-block;width:0.75em;height:0.75em;margin-left:0.5em;vertical-align:-0.05em;background-color:currentColor;mask:var(--emma-icon-external) center/contain no-repeat;}"
+	}
+}
