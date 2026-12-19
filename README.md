@@ -11,12 +11,25 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
+- `styles/`: style variations (alternative color palettes in `styles/colors/`).
 - `inc/`: PHP for enqueues, block bindings and CSS lazy loading.
 - `css/`: SCSS sources and the compiled `theme.css`.
 
 ## Child themes
 
 A child theme needs a `style.css` with `Template: emma` and, usually, a `theme.json` with only the settings it changes. To replace a parent pattern, including the ones behind templates, add a pattern with the same slug (for example `emma/hidden-404`) to the child's `patterns/` folder.
+
+### Design tokens
+
+Templates, patterns and CSS only use these presets, so a child that redefines them restyles the whole theme:
+
+- **Colors:** `primary`, `secondary` and `accent`, each with a pale `-support` tint; `highlight` for links and emphasis on dark backgrounds; `white`, `gray-200` to `gray-800` and `black`. The defaults pass WCAG AA for their intended pairings (white on `primary`, `secondary` and `accent`; `secondary` and `accent` text on white and `gray-200`; `highlight` on `primary`).
+- **Fonts:** `body`, `heading` and `ui` (navigation, buttons, small caps headings). Emma ships system font stacks only, so it loads no font files.
+- **Font sizes:** `tiny`, `small`, `normal`, `medium`, `large`, `huge` and `giant`.
+
+A preset list in a child `theme.json` replaces the parent's list as a whole: define every slug when overriding `palette` or `fontFamilies`. Only the child's fonts are loaded. Fonts can also be installed and assigned in the Site Editor's font library, with no code.
+
+Alternative palettes live in `styles/colors/` and appear under Styles → Colors in the Site Editor. A child can replace one by shipping a file with the same name.
 
 ## Development
 
