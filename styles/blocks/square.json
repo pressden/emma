@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Square bullets",
+	"slug": "square",
+	"blockTypes": [
+		"core/list"
+	],
+	"styles": {
+		"css": "list-style-type:square;& li::marker{color:var(--wp--preset--color--gray-400);}& li{margin-block:0.5em;}"
+	}
+}

@@ -11,14 +11,47 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
-- `inc/`: PHP for enqueues, block bindings and CSS lazy loading.
+- `styles/`: style variations: alternative color palettes in `styles/colors/`, block styles (callout, eyebrow, link lists, pills…) in `styles/blocks/`.
+- `assets/images/`: neutral grayscale placeholder images used by patterns. A child replaces them by shipping files with the same names.
+- `assets/icons/`: SVG icons, registered as the "Emma" set for the Icon block and used by block styles as CSS masks.
+- `inc/`: PHP for enqueues, block bindings, icons, navigation and CSS lazy loading.
+- `css/`: SCSS sources and the compiled `theme.css`.
 
 Site behavior that isn't presentation (emoji removal, excluding Yoast noindex posts from search) lives in the companion plugin, [Emma Essentials](https://github.com/pressden/emma-essentials).
-- `css/`: SCSS sources and the compiled `theme.css`.
 
 ## Child themes
 
 A child theme needs a `style.css` with `Template: emma` and, usually, a `theme.json` with only the settings it changes. To replace a parent pattern, including the ones behind templates, add a pattern with the same slug (for example `emma/hidden-404`) to the child's `patterns/` folder.
+
+### Design tokens
+
+Templates, patterns and CSS only use these presets, so a child that redefines them restyles the whole theme:
+
+- **Colors:** `primary`, `secondary` and `accent`, each with a pale `-support` tint; `highlight` for links and emphasis on dark backgrounds; `white`, `gray-200` to `gray-800` and `black`. The defaults pass WCAG AA for their intended pairings (white on `primary`, `secondary` and `accent`; `secondary` and `accent` text on white and `gray-200`; `highlight` on `primary`).
+- **Fonts:** `body`, `heading` and `ui` (navigation, buttons, small caps headings). Emma ships system font stacks only, so it loads no font files.
+- **Font sizes:** `tiny`, `small`, `normal`, `medium`, `large`, `huge` and `giant`.
+
+A preset list in a child `theme.json` replaces the parent's list as a whole: define every slug when overriding `palette` or `fontFamilies`. Only the child's fonts are loaded. Fonts can also be installed and assigned in the Site Editor's font library, with no code.
+
+Alternative palettes live in `styles/colors/` and appear under Styles → Colors in the Site Editor. A child can replace one by shipping a file with the same name.
+
+Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way: a child file with the same name replaces the parent's.
+
+Page side margins use core root padding (`styles.spacing.padding` with `useRootPaddingAwareAlignments`): full-width blocks reach the screen edges and their content keeps the margin. A child changes the margin in its own `theme.json`, and patterns that need it on full-width columns or flex rows use `var(--wp--style--root--padding-left)` and `-right`, so they follow.
+
+### Header and breakpoint
+
+The default header has one menu and a search toggle. `Header with utility bar and split navigation` (in the header part's pattern list) adds a utility menu with a call to action and a second menu behind a divider, and sticks to the top of the screen. Any header becomes sticky by setting its outer group's position to sticky.
+
+`settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`: put every link in the overlay menu.
+
+## Archives and search
+
+The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
+
+## Accordions
+
+Emma styles the core Accordion block and no longer supports the emma-faq plugin's block. Every accordion gets thin rules between items, the h3 heading style and a chevron that turns up when an item is open; the Panel style adds a gray background and border. Patterns: `Questions and answers` and `Accordion panel`.
 
 ## Development
 

@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Stacked",
+	"slug": "stacked",
+	"blockTypes": [
+		"core/search"
+	],
+	"styles": {
+		"css": "& .wp-block-search__inside-wrapper{flex-wrap:wrap;gap:1rem;border:0;padding:0;}& .wp-block-search__input{flex:1 1 100%;padding:0.75rem 1rem;border:2px solid var(--wp--preset--color--secondary);border-radius:3px;}& .wp-block-search__button{margin-left:0;}"
+	}
+}

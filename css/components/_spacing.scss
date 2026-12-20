@@ -30,25 +30,3 @@
 		}
 	}
 }
-
-.entry-content,
-.wp-block-group.has-background,
-.wp-block-group.has-border-color,
-.wp-block-group:where(.alignfull:not(.is-layout-grid)),
-.wp-block-cover__inner-container,
-.emma-container.has-background, /* .emma-container used in various custom blocks as a replication of .wp-block-group */
-.emma-container.has-border-color {
-
-	> * {
-		width: calc(100% - var(--layout-spacer-x) * 2);
-	}
-}
-
-.wp-block-group.has-background,
-.wp-block-group.has-border-color,
-.emma-container.has-background,
-.emma-container.has-border-color,
-.wp-block-cover {
-	padding-top: var(--wp--style--block-gap);
-	padding-bottom: var(--wp--style--block-gap);
-}
