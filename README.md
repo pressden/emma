@@ -51,6 +51,10 @@ The default header has one menu and a search toggle. `Header with utility bar an
 
 The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
 
+## Authors
+
+Author details come from each user's profile (name, biography, Gravatar) through the core Avatar and Post Author blocks, so there are no extra fields. The single post template shows a byline under the title and an author card after the content; `author.html` opens with the author's photo, name and biography. Patterns: `Author card`, `Author card, centered` (for grids and query loops) and `Author byline`. One author per post: several authors per post needs a plugin.
+
 ## Accordions
 
 Emma styles the core Accordion block and no longer supports the emma-faq plugin's block. Every accordion gets thin rules between items, the h3 heading style and a chevron that turns up when an item is open; the Panel style adds a gray background and border. Patterns: `Questions and answers` and `Accordion panel`.
