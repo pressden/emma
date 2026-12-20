@@ -41,6 +41,8 @@ Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way:
 
 Page side margins use core root padding (`styles.spacing.padding` with `useRootPaddingAwareAlignments`): full-width blocks reach the screen edges and their content keeps the margin. A child changes the margin in its own `theme.json`, and patterns that need it on full-width columns or flex rows use `var(--wp--style--root--padding-left)` and `-right`, so they follow.
 
+A group with a background color gets default inner padding (`spacing-50` top and bottom, `spacing-60` on the sides), so its text keeps clear of the color's edges. Padding set on the block wins, so set it to 0 for edge-to-edge content such as image cards. Full-width groups keep root padding on the sides, and groups with a block style keep the style's own padding.
+
 ### Header and breakpoint
 
 The default header has one menu and a search toggle. `Header with utility bar and split navigation` (in the header part's pattern list) adds a utility menu with a call to action and a second menu behind a divider, and sticks to the top of the screen. Any header becomes sticky by setting its outer group's position to sticky.
