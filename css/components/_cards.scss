@@ -1,0 +1,44 @@
+// Whole-card links: a linked Card title stretches its link over the
+// card, so the whole card is clickable with one link for screen readers.
+// Cards are query-loop posts, grid items and columns; anywhere else the
+// link covers only the title. The editor keeps normal clicks.
+
+body:not(.editor-styles-wrapper) {
+
+	.is-style-card-title {
+		position: relative;
+	}
+
+	.is-style-card-title a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+
+	.is-style-card-title a:focus-visible {
+		outline: none;
+	}
+
+	.is-style-card-title a:focus-visible::after {
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
+	:where(.wp-block-post, .is-layout-grid > *, .wp-block-column):has(.is-style-card-title a) {
+		position: relative;
+
+		.is-style-card-title {
+			position: static;
+		}
+
+		// Other links and controls in the card stay clickable above the card link.
+		a:not(.is-style-card-title a),
+		button,
+		input,
+		select,
+		textarea {
+			position: relative;
+			z-index: 1;
+		}
+	}
+}
