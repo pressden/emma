@@ -24,7 +24,13 @@
 				":hover": {
 					"typography": {
 						"textDecoration": "underline"
+					},
+					"color": {
+						"text": "inherit"
 					}
+				},
+				"color": {
+					"text": "inherit"
 				}
 			}
 		}
