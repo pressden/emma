@@ -3,6 +3,11 @@
 	flex-direction: column;
 	min-height: var(--full-height);
 
+	// Content too wide for the screen (a slider track, a fixed-width
+	// embed) must not scroll the page sideways. clip, unlike hidden,
+	// keeps the sticky header working.
+	overflow-x: clip;
+
 	> * {
 		margin-block-start: 0;
 	}
