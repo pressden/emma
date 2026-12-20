@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Timeline",
+	"slug": "timeline",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"css": "position:relative;"
+	}
+}
