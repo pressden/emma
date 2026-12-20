@@ -110,6 +110,15 @@
 					"fluid": false
 				},
 				{
+					"name": "Big",
+					"slug": "big",
+					"size": "1.375rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.375rem"
+					}
+				},
+				{
 					"slug": "medium",
 					"name": "Medium",
 					"size": "1.75rem",
