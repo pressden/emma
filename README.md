@@ -59,7 +59,7 @@ A static front page uses `Page without title` unless it has a template picked, o
 
 ## Archives and search
 
-The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
+The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. An `All` link to the blog leads the list (`inc/category-filters.php`; shown on the front end, not in the editor preview). `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
 
 ## Authors
 

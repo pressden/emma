@@ -11,6 +11,7 @@
 // Theme modules.
 require_once get_template_directory() . '/inc/enqueues.php';
 require_once get_template_directory() . '/inc/block-bindings.php';
+require_once get_template_directory() . '/inc/category-filters.php';
 require_once get_template_directory() . '/inc/css-lazy-loading.php';
 require_once get_template_directory() . '/inc/icons.php';
 require_once get_template_directory() . '/inc/navigation.php';
