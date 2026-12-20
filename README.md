@@ -17,6 +17,8 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `inc/`: PHP for enqueues, block bindings, icons, navigation and CSS lazy loading.
 - `css/`: SCSS sources and the compiled `theme.css`.
 
+`Update URI` in `style.css` points at this repository, so WordPress never offers a wordpress.org theme that happens to share the `emma` slug as an update.
+
 ## Child themes
 
 A child theme needs a `style.css` with `Template: emma` and, usually, a `theme.json` with only the settings it changes. To replace a parent pattern, including the ones behind templates, add a pattern with the same slug (for example `emma/hidden-404`) to the child's `patterns/` folder.
