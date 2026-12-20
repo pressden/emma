@@ -20,6 +20,18 @@
 			"textTransform": "uppercase",
 			"lineHeight": "1.4",
 			"fontSize": "var:preset|font-size|tiny"
+		},
+		"elements": {
+			"link": {
+				"typography": {
+					"textDecoration": "none"
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "underline"
+					}
+				}
+			}
 		}
 	}
 }
