@@ -69,6 +69,8 @@ The blog and archive templates share one post list (`patterns/hidden-post-list.p
 
 A linked Card title makes its whole card clickable (`css/components/_cards.scss`): the title's link stretches over the card, so screen readers still hear one link. A card is a query-loop post, a grid item or a column. Other links and buttons in a card stay clickable; use one linked Card title per card. Clicks in the editor are unchanged.
 
+The `Timeline` style on a Group (`css/components/_timeline.scss`) turns each block inside it into one entry, in reading order. Phones show one column with the line on the left; wider screens alternate entries either side of a center line, each starting halfway down the one before, with a dot on the line and a pointer in the entry's background color. The `Timeline` pattern ships four entries (ruled callout, eyebrow, text, Read more, optional round photo); entries can hold any blocks. A child theme can restyle it through `--emma-timeline-line`, `--emma-timeline-dot`, `--emma-timeline-dot-size`, `--emma-timeline-gap` and `--emma-timeline-offset`. Up to 60 entries stagger; beyond that they still alternate.
+
 ## Authors
 
 Author details come from each user's profile (name, biography, Gravatar) through the core Avatar and Post Author blocks, so there are no extra fields. The single post template shows a byline under the title and an author card after the content; `author.html` opens with the author's photo, name and biography. Patterns: `Author card`, `Author card, centered` (for grids and query loops) and `Author byline`. One author per post: several authors per post needs a plugin.

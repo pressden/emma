@@ -1,0 +1,109 @@
+// Timeline: a Group with the Timeline style; each block inside is one entry,
+// in reading order. Phones get one column with the line on the left. Wider
+// screens alternate entries either side of a center line, each starting
+// halfway down the one before: a two-column grid where every entry spans two
+// rows, one row lower than the last, so entries never collide.
+// Colors and spacing are custom properties a child theme can override.
+
+$timeline-max-entries: 60;
+
+.wp-block-group.is-style-timeline {
+	--emma-timeline-line: var(--wp--preset--color--gray-400);
+	--emma-timeline-dot: var(--wp--preset--color--accent);
+	--emma-timeline-dot-size: 0.875rem;
+	--emma-timeline-gap: var(--wp--preset--spacing--70);
+	--emma-timeline-offset: 1.5rem;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	row-gap: var(--wp--preset--spacing--60);
+	padding-left: calc(var(--emma-timeline-dot-size) / 2 + var(--emma-timeline-gap) / 2);
+
+	// The line.
+	&::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: calc(var(--emma-timeline-dot-size) / 2 - 1px);
+		width: 2px;
+		background: var(--emma-timeline-line);
+	}
+
+	> * {
+		position: relative;
+		align-self: start;
+		margin-block: 0;
+	}
+
+	// Dots on the line, level with each entry's pointer.
+	> *::before {
+		content: "";
+		position: absolute;
+		z-index: 1;
+		top: calc(var(--emma-timeline-offset) + 0.5rem - var(--emma-timeline-dot-size) / 2);
+		left: calc(var(--emma-timeline-gap) / -2 - var(--emma-timeline-dot-size) / 2);
+		width: var(--emma-timeline-dot-size);
+		height: var(--emma-timeline-dot-size);
+		border-radius: 50%;
+		background: var(--emma-timeline-dot);
+	}
+
+	// Pointers toward the line, in the entry's own background color.
+	> *::after {
+		content: "";
+		position: absolute;
+		top: var(--emma-timeline-offset);
+		left: -0.5rem;
+		width: 1rem;
+		height: 1rem;
+		background: inherit;
+		transform: rotate(45deg);
+	}
+}
+
+@media (min-width: 782px) {
+
+	.wp-block-group.is-style-timeline {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--emma-timeline-gap);
+		padding-left: 0;
+
+		&::before {
+			left: calc(50% - 1px);
+		}
+
+		> * {
+			grid-row-end: span 2;
+		}
+
+		// No empty row below the last entry.
+		> :last-child {
+			grid-row-end: span 1;
+		}
+
+		> :nth-child(odd) {
+			grid-column: 1;
+		}
+
+		> :nth-child(even) {
+			grid-column: 2;
+		}
+
+		@for $i from 1 through $timeline-max-entries {
+
+			> :nth-child(#{$i}) {
+				grid-row-start: $i;
+			}
+		}
+
+		> :nth-child(odd)::before {
+			right: calc(var(--emma-timeline-gap) / -2 - var(--emma-timeline-dot-size) / 2);
+			left: auto;
+		}
+
+		> :nth-child(odd)::after {
+			right: -0.5rem;
+			left: auto;
+		}
+	}
+}
