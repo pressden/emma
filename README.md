@@ -6,6 +6,8 @@ Emma is a block-based parent theme for WordPress. It's built for full-site editi
 
 WordPress 7.2 or later, PHP 8.4 or later.
 
+`Update URI` in `style.css` points at this repository, so WordPress never offers a wordpress.org theme that happens to share the `emma` slug as an update.
+
 ## Structure
 
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
