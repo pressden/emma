@@ -13,7 +13,7 @@ WordPress 7.2 or later, PHP 8.4 or later.
 - `theme.json`: global settings and styles (palette, type scale, spacing presets, layout sizes).
 - `templates/`, `parts/`: block templates and template parts. Most are one-line delegates to a pattern.
 - `patterns/`: the markup behind the templates (`hidden-*`, not shown in the inserter) and insertable patterns.
-- `styles/`: style variations: alternative color palettes in `styles/colors/`, block styles (callout, card title, eyebrow, link lists, pills…) in `styles/blocks/`.
+- `styles/`: style variations: alternative color palettes in `styles/colors/`, block styles (callout, card title, emphasis quote, eyebrow, link lists, pills…) in `styles/blocks/`.
 - `assets/images/`: neutral grayscale placeholder images used by patterns. A child replaces them by shipping files with the same names.
 - `assets/icons/`: SVG icons, registered as the "Emma" set for the Icon block and used by block styles as CSS masks.
 - `inc/`: PHP for enqueues, block bindings, icons, navigation and CSS lazy loading.
@@ -34,6 +34,8 @@ Templates, patterns and CSS only use these presets, so a child that redefines th
 - **Font sizes:** `tiny`, `small`, `normal`, `big`, `medium`, `large`, `huge` and `giant`.
 
 Emma's H3 and H4 are small capitals in the `ui` font, for section labels. For card and list titles, use the `Card title` style on a Heading or Post Title block: the heading font, bold, at the `big` size. The archive grid's cards use it.
+
+Quotes get a thin rule on the left. The `Emphasis` style on the Quote block makes a pull quote: larger heading type in `secondary`.
 
 A preset list in a child `theme.json` replaces the parent's list as a whole: define every slug when overriding `palette` or `fontFamilies`. Only the child's fonts are loaded. Fonts can also be installed and assigned in the Site Editor's font library, with no code.
 

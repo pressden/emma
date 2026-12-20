@@ -323,6 +323,36 @@
 						}
 					}
 				}
+			},
+			"core/quote": {
+				"border": {
+					"left": {
+						"color": "var:preset|color|gray-400",
+						"style": "solid",
+						"width": "3px"
+					}
+				},
+				"spacing": {
+					"padding": {
+						"left": "var:preset|spacing|60"
+					},
+					"margin": {
+						"left": "0",
+						"right": "0"
+					},
+					"blockGap": "var:preset|spacing|50"
+				},
+				"elements": {
+					"cite": {
+						"color": {
+							"text": "var:preset|color|gray-600"
+						},
+						"typography": {
+							"fontSize": "var:preset|font-size|small",
+							"fontStyle": "normal"
+						}
+					}
+				}
 			}
 		},
 		"elements": {
