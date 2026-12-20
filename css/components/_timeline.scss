@@ -16,7 +16,7 @@ $timeline-max-entries: 60;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	row-gap: var(--wp--preset--spacing--60);
-	padding-left: calc(var(--emma-timeline-gap) / 2);
+	padding-left: calc(var(--emma-timeline-dot-size) / 2 + var(--emma-timeline-gap) / 2);
 
 	// The line.
 	&::before {
@@ -24,13 +24,14 @@ $timeline-max-entries: 60;
 		position: absolute;
 		top: 0;
 		bottom: 0;
-		left: 0;
+		left: calc(var(--emma-timeline-dot-size) / 2 - 1px);
 		width: 2px;
 		background: var(--emma-timeline-line);
 	}
 
 	> * {
 		position: relative;
+		align-self: start;
 		margin-block: 0;
 	}
 
@@ -40,7 +41,7 @@ $timeline-max-entries: 60;
 		position: absolute;
 		z-index: 1;
 		top: calc(var(--emma-timeline-offset) + 0.5rem - var(--emma-timeline-dot-size) / 2);
-		left: calc(var(--emma-timeline-gap) / -2 + 1px - var(--emma-timeline-dot-size) / 2);
+		left: calc(var(--emma-timeline-gap) / -2 - var(--emma-timeline-dot-size) / 2);
 		width: var(--emma-timeline-dot-size);
 		height: var(--emma-timeline-dot-size);
 		border-radius: 50%;
@@ -73,6 +74,11 @@ $timeline-max-entries: 60;
 
 		> * {
 			grid-row-end: span 2;
+		}
+
+		// No empty row below the last entry.
+		> :last-child {
+			grid-row-end: span 1;
 		}
 
 		> :nth-child(odd) {
