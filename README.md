@@ -55,6 +55,8 @@ The `Sitewide Alerts` bar at the top of the header ships hidden. To post an aler
 
 `page.html` shows the title, the featured image (when set), then the content. For pages that open with their own heading or hero, pick `Page without title` in the page's Template setting.
 
+A static front page uses `Page without title` unless it has a template picked, or a `page-{slug}` or `page-{id}` template exists for it (`inc/templates.php`).
+
 ## Archives and search
 
 The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
