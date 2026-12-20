@@ -3,7 +3,7 @@
  * Title: Footer
  * Slug: emma/hidden-footer
  * Inserter: no
- * Description: The footer template part: social links and a sign-up button, two menu columns, then an address and copyright row.
+ * Description: The footer template part: social links and a sign-up button, two menu columns, then a copyright row.
  *
  * @package Emma
  * @since 3.0.0
@@ -49,12 +49,8 @@
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Footer Info', 'Name of the footer address and copyright row', 'emma' ); ?>"},"align":"wide","style":{"border":{"top":{"color":"#ffffff40","width":"1px"}},"spacing":{"padding":{"top":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|50"},"elements":{"link":{"color":{"text":"var:preset|color|highlight"}}}},"fontSize":"tiny","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group alignwide has-link-color has-tiny-font-size" style="border-top-color:#ffffff40;border-top-width:1px;padding-top:var(--wp--preset--spacing--50)"><!-- wp:paragraph -->
-<p><?php echo esc_html_x( '123 Main Street, City, ST 00000', 'Placeholder street address in the footer', 'emma' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Copyright', 'Name of the copyright line group', 'emma' ); ?>"},"style":{"spacing":{"blockGap":"0.3em"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Footer Info', 'Name of the footer copyright row', 'emma' ); ?>"},"align":"wide","style":{"border":{"top":{"color":"#ffffff40","width":"1px"}},"spacing":{"padding":{"top":"var:preset|spacing|50"},"blockGap":"var:preset|spacing|50"},"elements":{"link":{"color":{"text":"var:preset|color|highlight"}}}},"fontSize":"tiny","layout":{"type":"flex","flexWrap":"wrap"}} -->
+<div class="wp-block-group alignwide has-link-color has-tiny-font-size" style="border-top-color:#ffffff40;border-top-width:1px;padding-top:var(--wp--preset--spacing--50)"><!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Copyright', 'Name of the copyright line group', 'emma' ); ?>"},"style":{"spacing":{"blockGap":"0.3em"}},"layout":{"type":"flex","flexWrap":"wrap"}} -->
 <div class="wp-block-group"><!-- wp:paragraph -->
 <p><?php echo esc_html_x( '©', 'Copyright sign before the year and site title', 'emma' ); ?></p>
 <!-- /wp:paragraph -->

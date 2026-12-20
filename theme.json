@@ -267,6 +267,13 @@
 						"right": "0",
 						"left": "0"
 					}
+				},
+				"elements": {
+					"link": {
+						"color": {
+							"text": "currentColor"
+						}
+					}
 				}
 			},
 			"core/separator": {
@@ -416,6 +423,15 @@
 			}
 		}
 	},
+	"customTemplates": [
+		{
+			"name": "page-no-title",
+			"postTypes": [
+				"page"
+			],
+			"title": "Page without title"
+		}
+	],
 	"templateParts": [
 		{
 			"area": "header",

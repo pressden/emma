@@ -45,7 +45,13 @@ Page side margins use core root padding (`styles.spacing.padding` with `useRootP
 
 The default header has one menu and a search toggle. `Header with utility bar and split navigation` (in the header part's pattern list) adds a utility menu with a call to action and a second menu behind a divider, and sticks to the top of the screen. Any header becomes sticky by setting its outer group's position to sticky.
 
+The `Sitewide Alerts` bar at the top of the header ships hidden. To post an alert, show it from the List View in the Site Editor, edit its text, and hide it again when the alert is over.
+
 `settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`: put every link in the overlay menu.
+
+## Pages
+
+`page.html` shows the title, the featured image (when set), then the content. For pages that open with their own heading or hero, pick `Page without title` in the page's Template setting.
 
 ## Archives and search
 
