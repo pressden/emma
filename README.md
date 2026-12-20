@@ -35,7 +35,7 @@ Templates, patterns and CSS only use these presets, so a child that redefines th
 
 Emma's H3 and H4 are small capitals in the `ui` font, for section labels. For card and list titles, use the `Card title` style on a Heading or Post Title block: the heading font, bold, at the `big` size. The archive grid's cards use it.
 
-Quotes get a thin rule on the left. The `Emphasis` style on the Quote block makes a pull quote: larger heading type in `secondary`.
+The Details block (Read more / read less) shows its summary as a bold `secondary` link with a chevron that turns when open. Quotes get a thin rule on the left. The `Emphasis` style on the Quote block makes a pull quote: larger heading type in `secondary`.
 
 A preset list in a child `theme.json` replaces the parent's list as a whole: define every slug when overriding `palette` or `fontFamilies`. Only the child's fonts are loaded. Fonts can also be installed and assigned in the Site Editor's font library, with no code.
 
@@ -43,7 +43,7 @@ Alternative palettes live in `styles/colors/` and appear under Styles → Colors
 
 Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way: a child file with the same name replaces the parent's.
 
-Two list styles cover lists of links: `Links` adds a chevron after each link (related links, resources), and `Menu` drops the chevrons and uses the `ui` font for section menus in a sidebar. In a `Menu` list, a bold link marks the current page.
+Two list styles cover lists of links: `Links` adds a chevron after each link (related links, resources), and `Menu` drops the chevrons and uses the `ui` font for section menus in a sidebar. In a `Menu` list, a bold link marks the current page. `Pills` works on a plain list of links as well as the Tag Cloud and Post Terms blocks, for tags written by hand.
 
 Page side margins use core root padding (`styles.spacing.padding` with `useRootPaddingAwareAlignments`): full-width blocks reach the screen edges and their content keeps the margin. A child changes the margin in its own `theme.json`, and patterns that need it on full-width columns or flex rows use `var(--wp--style--root--padding-left)` and `-right`, so they follow.
 

@@ -353,6 +353,9 @@
 						}
 					}
 				}
+			},
+			"core/details": {
+				"css": "& > summary{cursor:pointer;list-style:none;font-family:var(--wp--preset--font-family--ui);font-weight:700;color:var(--wp--preset--color--secondary);}& > summary::-webkit-details-marker{display:none;}& > summary::after{content:\"\";display:inline-block;width:0.75em;height:0.75em;margin-left:0.4em;vertical-align:-0.05em;background-color:currentColor;mask:var(--emma-icon-chevron-right) center/contain no-repeat;}&[open] > summary::after{transform:rotate(90deg);}& > summary:hover{text-decoration:underline;}"
 			}
 		},
 		"elements": {
