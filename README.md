@@ -63,6 +63,8 @@ A static front page uses `Page without title` unless it has a template picked, o
 
 The blog and archive templates share one post list (`patterns/hidden-post-list.php`): date, title, excerpt and a read-more link, split by thin rules. Next to the title, the Categories block with the Filters style links to each category archive and marks the current one; each site's own categories become its filters. An `All` link to the blog leads the list (`inc/category-filters.php`; shown on the front end, not in the editor preview). `Archive grid` is an alternative layout with image cards: pick it from the template's pattern list in the Site Editor, or load it from a child template with `<!-- wp:pattern {"slug":"emma/template-archive-grid"} /-->`. Search puts the button under the field (the Stacked style on the Search block).
 
+A linked Card title makes its whole card clickable (`css/components/_cards.scss`): the title's link stretches over the card, so screen readers still hear one link. A card is a query-loop post, a grid item or a column. Other links and buttons in a card stay clickable; use one linked Card title per card. Clicks in the editor are unchanged.
+
 ## Authors
 
 Author details come from each user's profile (name, biography, Gravatar) through the core Avatar and Post Author blocks, so there are no extra fields. The single post template shows a byline under the title and an author card after the content; `author.html` opens with the author's photo, name and biography. Patterns: `Author card`, `Author card, centered` (for grids and query loops) and `Author byline`. One author per post: several authors per post needs a plugin.
