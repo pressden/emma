@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Emphasis",
+	"slug": "emphasis",
+	"blockTypes": [
+		"core/quote"
+	],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|secondary"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|heading",
+			"fontSize": "var:preset|font-size|big",
+			"lineHeight": "1.4"
+		},
+		"spacing": {
+			"margin": {
+				"top": "var:preset|spacing|60",
+				"bottom": "var:preset|spacing|60"
+			}
+		},
+		"elements": {
+			"cite": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|body"
+				}
+			}
+		}
+	}
+}
