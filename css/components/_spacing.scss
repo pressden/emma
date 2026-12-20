@@ -35,3 +35,23 @@
 		}
 	}
 }
+
+/*
+ * Default inner space for a group with a background color, so text doesn't
+ * touch the color's edges. Zero specificity: padding set in the editor or a
+ * pattern wins, and full-width groups keep root padding on the sides.
+ */
+:where(.wp-block-group.has-background) {
+	padding:
+		var(--wp--preset--spacing--50)
+		var(--wp--preset--spacing--60);
+}
+
+/*
+ * Core zeroes the side padding of constrained groups nested in another, which
+ * would undo the sides above. Restore them; block styles keep their own.
+ */
+.has-global-padding :where(.has-global-padding.has-background:not(.alignfull, [class*="is-style-"])) {
+	padding-left: var(--wp--preset--spacing--60);
+	padding-right: var(--wp--preset--spacing--60);
+}
