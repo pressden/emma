@@ -41,6 +41,8 @@ Alternative palettes live in `styles/colors/` and appear under Styles → Colors
 
 Block styles in `styles/blocks/` and icons in `assets/icons/` work the same way: a child file with the same name replaces the parent's.
 
+Two list styles cover lists of links: `Links` adds a chevron after each link (related links, resources), and `Menu` drops the chevrons and uses the `ui` font for section menus in a sidebar. In a `Menu` list, a bold link marks the current page.
+
 Page side margins use core root padding (`styles.spacing.padding` with `useRootPaddingAwareAlignments`): full-width blocks reach the screen edges and their content keeps the margin. A child changes the margin in its own `theme.json`, and patterns that need it on full-width columns or flex rows use `var(--wp--style--root--padding-left)` and `-right`, so they follow.
 
 A group with a background color gets default inner padding (`spacing-50` top and bottom, `spacing-60` on the sides), so its text keeps clear of the color's edges. Padding set on the block wins, so set it to 0 for edge-to-edge content such as image cards. Full-width groups keep root padding on the sides, and groups with a block style keep the style's own padding.

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Menu",
+	"slug": "menu",
+	"blockTypes": [
+		"core/list"
+	],
+	"styles": {
+		"typography": {
+			"fontFamily": "var:preset|font-family|ui",
+			"fontSize": "var:preset|font-size|small"
+		},
+		"spacing": {
+			"padding": {
+				"left": "0"
+			}
+		},
+		"css": "list-style:none;& li{padding:0.6rem 0;border-bottom:1px solid var(--wp--preset--color--gray-400);}& li:first-child{border-top:1px solid var(--wp--preset--color--gray-400);}& a{text-decoration:none;}& a:hover{text-decoration:underline;}& strong a{color:var(--wp--preset--color--gray-800);}& a strong{color:var(--wp--preset--color--gray-800);}& a[aria-current]{color:var(--wp--preset--color--gray-800);}"
+	}
+}
