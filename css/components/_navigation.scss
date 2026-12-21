@@ -168,7 +168,7 @@
 		justify-content: flex-start;
 		gap: 0.5rem;
 		width: min(100%, var(--emma-panels-width));
-		height: var(--emma-panels-row);
+		height: calc(var(--emma-panels-row) + 1px);
 		opacity: 1;
 		padding-inline: var(--wp--style--root--padding-left);
 		border-bottom: 1px solid var(--emma-panels-divider);
@@ -200,7 +200,7 @@
 
 	.emma-panel-parent > ul.wp-block-navigation__submenu-container {
 		position: fixed;
-		inset-block: calc(var(--wp-admin--admin-bar--height, 0px) + var(--emma-panels-top) + var(--emma-panels-row)) 0;
+		inset-block: calc(var(--wp-admin--admin-bar--height, 0px) + var(--emma-panels-top) + var(--emma-panels-row) + 1px) 0;
 		// Core places and sizes submenus with very specific selectors.
 		left: auto !important;
 		right: 0 !important;
