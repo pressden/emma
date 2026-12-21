@@ -73,6 +73,8 @@ A child theme changes the panels with custom properties on `:root`: `--emma-pane
 
 `page.html` shows the title, the featured image (when set), then the content. For pages that open with their own heading or hero, pick `Page without title` in the page's Template setting.
 
+The `Page with sidebar` pattern (`patterns/page-sidebar.php`) puts a section menu beside the page's title and text; use it with `Page without title`. It is a core Grid with per-screen settings: four columns with the text centered in the middle two, three on tablets, one on phones.
+
 A static front page uses `Page without title` unless it has a template picked, or a `page-{slug}` or `page-{id}` template exists for it (`inc/templates.php`).
 
 ## Archives and search
