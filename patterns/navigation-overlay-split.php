@@ -17,7 +17,7 @@
 <div class="wp-block-group has-white-background-color has-background" style="padding-top:var(--wp--preset--spacing--50);padding-right:0;padding-bottom:var(--wp--preset--spacing--50);padding-left:0"><!-- wp:navigation-overlay-close /--></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Menus', 'Name of the group holding the overlay menus', 'emma' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"default"}} -->
+<!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Menus', 'Name of the group holding the overlay menus', 'emma' ); ?>"},"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:navigation {"overlayMenu":"never","className":"is-style-slide-panels","layout":{"type":"flex","orientation":"vertical"},"fontSize":"normal","ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'emma' ); ?>"} /-->
 
 <!-- wp:navigation {"overlayMenu":"never","className":"is-style-slide-panels","layout":{"type":"flex","orientation":"vertical"},"fontSize":"normal","ariaLabel":"<?php echo esc_attr_x( 'Secondary', 'Accessible name of the second header navigation', 'emma' ); ?>"} /--></div>

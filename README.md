@@ -65,7 +65,7 @@ Desktop dropdowns are 200px wide, core's default, and longer items wrap. A child
 
 The overlay is a side panel, full width on phones, and submenus slide in as panels of their own: tapping a parent opens a panel with a Back button, the parent's own link, then its children, to any depth. This is the `Slide-in Panels` style on the Navigation block inside the overlay, and it needs no JavaScript beyond core's. Remove the style to get core's dropdowns back.
 
-There are two overlays, both editable in the Site Editor: `Navigation Overlay` for the default header and `Navigation Overlay with two menus` for the split header. The first menu in an overlay follows the header menu that opens it until you choose one. Choose the split overlay's second menu yourself, or it shows the site's newest menu.
+There are two overlays, both editable in the Site Editor: `Navigation Overlay` for the default header and `Navigation Overlay with two menus` for the split header. Its two menus sit flush, so they read as one; to set them apart, raise the block spacing of the `Menus` group around them. The first menu in an overlay follows the header menu that opens it until you choose one. Choose the split overlay's second menu yourself, or it shows the site's newest menu.
 
 A child theme changes the panels with custom properties on `:root`: `--emma-panels-width`, `-background`, `-color`, `-divider`, `-current` (the current page's mark), `-backdrop`, `-row` (row height), `-top` (height of the bar with the close button) and `-speed`. The overlay's own background comes from its pattern.
 
