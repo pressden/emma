@@ -49,6 +49,32 @@ Page side margins use core root padding (`styles.spacing.padding` with `useRootP
 
 A group with a background color gets default inner padding (`spacing-50` top and bottom, `spacing-60` on the sides), so its text keeps clear of the color's edges. Padding set on the block wins, so set it to 0 for edge-to-edge content such as image cards. Full-width groups keep root padding on the sides, and groups with a block style keep the style's own padding.
 
+### Child theme CSS
+
+Change what you can in `theme.json` and through the `--emma-*` custom properties described below. For anything else, a child loads its own stylesheet: Emma always loads its compiled `css/theme.css`, but WordPress and Emma don't load a child's `style.css`. Add this to the child's `functions.php`:
+
+```php
+/**
+ * Load the child's stylesheet after Emma's.
+ */
+function my_theme_enqueue_styles() {
+	wp_enqueue_style( 'my-theme', get_stylesheet_uri(), array( 'emma' ), wp_get_theme()->get( 'Version' ) );
+}
+add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_styles', 20 );
+
+/**
+ * Show the same styles in the block and site editors.
+ */
+function my_theme_editor_styles() {
+	add_editor_style( 'style.css' );
+}
+add_action( 'after_setup_theme', 'my_theme_editor_styles', 20 );
+```
+
+There is no build step: updates to Emma's CSS reach the child without a rebuild. The priority of 20 matters, because a child's `functions.php` runs before Emma's.
+
+To leave out Emma's stylesheet and supply those styles yourself, call `wp_dequeue_style( 'emma' )` in the first function and change `array( 'emma' )` to `array()`; as long as the child's stylesheet depends on `emma`, WordPress loads it anyway. In the editor, call `remove_editor_styles()` before `add_editor_style()`.
+
 ### Header and breakpoint
 
 The default header has one menu and a search toggle. `Header with utility bar and split navigation` (in the header part's pattern list) adds a utility menu with a call to action and a second menu behind a divider, and sticks to the top of the screen. Any header becomes sticky by setting its outer group's position to sticky.
