@@ -285,6 +285,12 @@
 					}
 				}
 			},
+			"core/navigation": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--ui)",
+					"fontSize": "var(--wp--preset--font-size--small)"
+				}
+			},
 			"core/separator": {
 				"color": {
 					"text": "var(--wp--preset--color--gray-400)"
