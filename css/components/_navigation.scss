@@ -58,6 +58,12 @@
 		}
 	}
 
+	// Core focuses the close button while the panel is still off screen. Without
+	// this, the browser scrolls the overlay sideways to it and the slide jumps.
+	.wp-block-navigation__responsive-dialog {
+		overflow-x: clip;
+	}
+
 	.wp-block-navigation__overlay-container {
 		width: min(100%, var(--emma-panels-width));
 		margin-inline-start: auto;
