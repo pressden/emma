@@ -1,9 +1,12 @@
-// Menus: the current page mark, and the overlay's slide-in submenu panels.
+// Menus: dropdown width, the current page mark, and the overlay's slide-in
+// submenu panels.
 // Panels apply to a menu with the Slide-in Panels style inside an overlay;
 // inc/navigation.php adds the Back labels and the emma-panel-* classes.
 // The custom properties below are the ones to change in a child theme.
 
 :where(:root) {
+	// At least this wide; max-content fits the longest item on one line.
+	--emma-dropdown-width: 200px;
 	--emma-panels-width: 25rem;
 	--emma-panels-background: var(--wp--preset--color--white);
 	--emma-panels-color: var(--wp--preset--color--primary);
@@ -23,6 +26,23 @@
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.4em;
+	}
+}
+
+// Open dropdowns, in core's three ways of opening them. The doubled class
+// outranks core's own 200px.
+.wp-block-navigation.wp-block-navigation .has-child {
+
+	&:not(.open-on-click):not(.open-always):hover,
+	&:not(.open-on-click):not(.open-on-hover-click):not(.open-always):focus-within {
+
+		> .wp-block-navigation__submenu-container {
+			min-width: var(--emma-dropdown-width);
+		}
+	}
+
+	&:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
+		min-width: var(--emma-dropdown-width);
 	}
 }
 
