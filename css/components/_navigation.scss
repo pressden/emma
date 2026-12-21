@@ -1,0 +1,243 @@
+// Menus: the current page mark, and the overlay's slide-in submenu panels.
+// Panels apply to a menu with the Slide-in Panels style inside an overlay;
+// inc/navigation.php adds the Back labels and the emma-panel-* classes.
+// The custom properties below are the ones to change in a child theme.
+
+:where(:root) {
+	--emma-panels-width: 25rem;
+	--emma-panels-background: var(--wp--preset--color--white);
+	--emma-panels-color: var(--wp--preset--color--primary);
+	--emma-panels-divider: var(--wp--preset--color--gray-400);
+	--emma-panels-current: var(--wp--preset--color--accent);
+	--emma-panels-backdrop: rgb(0 0 0 / 50%);
+	--emma-panels-row: 3rem;
+	// Height of the overlay's bar with the close button.
+	--emma-panels-top: 3.5rem;
+	--emma-panels-speed: 0.2s;
+}
+
+.wp-block-navigation {
+
+	.wp-block-navigation-item__content[aria-current],
+	.current-menu-ancestor > .wp-block-navigation-item__content {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.4em;
+	}
+}
+
+@keyframes emma-panels-fade {
+
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes emma-panels-slide {
+
+	from {
+		transform: translateX(var(--emma-panels-from));
+	}
+}
+
+// The overlay: a side panel on a backdrop, full width on phones.
+.is-menu-open:has(.is-style-slide-panels) {
+	--emma-panels-from: 100%;
+	top: var(--wp-admin--admin-bar--height, 0);
+	background: var(--emma-panels-backdrop);
+	// Core's animation leaves a transform behind, which would make the
+	// fixed panels scroll with the overlay.
+	animation: none;
+
+	[dir="rtl"] & {
+		--emma-panels-from: -100%;
+
+		.emma-panel-parent > ul.wp-block-navigation__submenu-container {
+			left: 0 !important;
+			right: auto !important;
+		}
+	}
+
+	.wp-block-navigation__overlay-container {
+		width: min(100%, var(--emma-panels-width));
+		margin-inline-start: auto;
+	}
+
+	.wp-block-navigation-overlay-close {
+		cursor: pointer;
+
+		// The backdrop is part of the close button, so clicking it closes.
+		&::before {
+			content: "";
+			position: fixed;
+			inset-block: var(--wp-admin--admin-bar--height, 0) 0;
+			inset-inline: 0 var(--emma-panels-width);
+		}
+	}
+}
+
+.is-menu-open .is-style-slide-panels {
+	width: 100%;
+
+	ul {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		gap: 0;
+		width: 100%;
+	}
+
+	li {
+		position: static;
+		display: block;
+		border-bottom: 1px solid var(--emma-panels-divider);
+	}
+
+	li.wp-block-navigation-item.wp-block-navigation-item > .wp-block-navigation-item__content {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		box-sizing: border-box;
+		width: 100%;
+		min-height: var(--emma-panels-row);
+		padding: 0.5rem 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: start;
+		text-decoration: none;
+		text-transform: inherit;
+	}
+
+	a:hover,
+	button:hover {
+		text-decoration: underline;
+	}
+
+	:focus-visible {
+		outline-offset: -2px;
+	}
+
+	li.wp-block-navigation-item.wp-block-navigation-item > [aria-current] {
+		padding-inline-start: 0.75rem;
+		border-inline-start: 3px solid var(--emma-panels-current);
+		font-weight: 700;
+	}
+
+	.emma-panel-parent {
+		// Holds the row's place while its button sits on the open panel.
+		min-height: var(--emma-panels-row);
+
+		> button {
+			cursor: pointer;
+		}
+
+		svg {
+			flex: none;
+			width: 1rem;
+			height: 1rem;
+			margin: 0;
+			stroke: currentcolor;
+			transform: rotate(-90deg);
+		}
+
+		[dir="rtl"] & svg {
+			transform: rotate(90deg);
+		}
+	}
+
+	.emma-panel-back {
+		display: none;
+	}
+
+	// An open row's button is the Back button at the top of its panel.
+	li.emma-panel-parent.wp-block-navigation-item > button[aria-expanded="true"] {
+		position: fixed;
+		top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--emma-panels-top));
+		inset-inline-end: 0;
+		z-index: 2;
+		justify-content: flex-start;
+		gap: 0.5rem;
+		width: min(100%, var(--emma-panels-width));
+		height: var(--emma-panels-row);
+		opacity: 1;
+		padding-inline: var(--wp--style--root--padding-left);
+		border-bottom: 1px solid var(--emma-panels-divider);
+		background: var(--emma-panels-background);
+		color: var(--emma-panels-color);
+
+		.emma-panel-label {
+			display: none;
+		}
+
+		.emma-panel-back {
+			display: block;
+		}
+
+		svg {
+			order: -1;
+			transform: rotate(90deg);
+		}
+
+		[dir="rtl"] & svg {
+			transform: rotate(-90deg);
+		}
+	}
+
+	// Only the innermost open panel shows its Back button.
+	.emma-panel-parent:has(.emma-panel-parent > [aria-expanded="true"]) > button {
+		visibility: hidden;
+	}
+
+	.emma-panel-parent > ul.wp-block-navigation__submenu-container {
+		position: fixed;
+		inset-block: calc(var(--wp-admin--admin-bar--height, 0px) + var(--emma-panels-top) + var(--emma-panels-row)) 0;
+		// Core places and sizes submenus with very specific selectors.
+		left: auto !important;
+		right: 0 !important;
+		min-width: 0 !important;
+		max-width: none !important;
+		z-index: 1;
+		display: block;
+		box-sizing: border-box;
+		width: min(100%, var(--emma-panels-width)) !important;
+		height: auto !important;
+		padding: 0 var(--wp--style--root--padding-right) var(--wp--preset--spacing--50) var(--wp--style--root--padding-left);
+		overflow: hidden auto !important;
+		overscroll-behavior: contain;
+		border: 0;
+		background: var(--emma-panels-background);
+		color: var(--emma-panels-color);
+		opacity: 1;
+		visibility: hidden;
+		transform: translateX(var(--emma-panels-from));
+		transition: none;
+	}
+
+	.emma-panel-parent > [aria-expanded="true"] + ul.wp-block-navigation__submenu-container {
+		visibility: visible;
+		transform: none;
+	}
+}
+
+@media not (prefers-reduced-motion) {
+
+	.is-menu-open:has(.is-style-slide-panels) {
+		animation: emma-panels-fade var(--emma-panels-speed) ease-out;
+
+		.wp-block-navigation__overlay-container {
+			animation: emma-panels-slide var(--emma-panels-speed) ease-out;
+		}
+	}
+
+	.is-menu-open .is-style-slide-panels .emma-panel-parent > ul.wp-block-navigation__submenu-container {
+		transition: transform var(--emma-panels-speed) ease-out, visibility var(--emma-panels-speed);
+	}
+
+	.is-menu-open .is-style-slide-panels .emma-panel-parent > button[aria-expanded="true"] {
+		animation: emma-panels-slide var(--emma-panels-speed) ease-out;
+	}
+}

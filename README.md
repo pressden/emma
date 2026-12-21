@@ -55,7 +55,15 @@ The default header has one menu and a search toggle. `Header with utility bar an
 
 The `Sitewide Alerts` bar at the top of the header ships hidden. To post an alert, show it from the List View in the Site Editor, edit its text, and hide it again when the alert is over.
 
-`settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`: put every link in the overlay menu.
+`settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`; its overlay shows both menus.
+
+### Overlay menu
+
+The overlay is a side panel, full width on phones, and submenus slide in as panels of their own: tapping a parent opens a panel with a Back button, the parent's own link, then its children, to any depth. This is the `Slide-in Panels` style on the Navigation block inside the overlay, and it needs no JavaScript beyond core's. Remove the style to get core's dropdowns back.
+
+There are two overlays, both editable in the Site Editor: `Navigation Overlay` for the default header and `Navigation Overlay with two menus` for the split header. The first menu in an overlay follows the header menu that opens it until you choose one. Choose the split overlay's second menu yourself, or it shows the site's newest menu.
+
+A child theme changes the panels with custom properties on `:root`: `--emma-panels-width`, `-background`, `-color`, `-divider`, `-current` (the current page's mark), `-backdrop`, `-row` (row height), `-top` (height of the bar with the close button) and `-speed`. The overlay's own background comes from its pattern.
 
 ## Pages
 
