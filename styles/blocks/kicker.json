@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Kicker",
+	"slug": "kicker",
+	"blockTypes": [
+		"core/heading",
+		"core/paragraph",
+		"core/post-date",
+		"core/post-terms"
+	],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|gray-600"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|ui",
+			"fontWeight": "400",
+			"letterSpacing": "0.15em",
+			"textTransform": "uppercase",
+			"lineHeight": "1.4",
+			"fontSize": "var:preset|font-size|tiny"
+		},
+		"elements": {
+			"link": {
+				"typography": {
+					"textDecoration": "none"
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "underline"
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,2 +1,8 @@
-# Workflow files
+# Dependencies
+/vendor/
+/node_modules/
+/composer.lock
+/package-lock.json
+
+# Build artifacts
 *.css.map

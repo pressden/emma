@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Chevron",
+	"slug": "chevron",
+	"blockTypes": [
+		"core/read-more",
+		"core/paragraph"
+	],
+	"styles": {
+		"css": "& a{text-decoration:none;}& a:hover{text-decoration:underline;}& a::after{content:\"\";display:inline-block;width:0.75em;height:0.75em;margin-left:0.5em;vertical-align:-0.05em;background-color:currentColor;mask:var(--emma-icon-chevron-right) center/contain no-repeat;}&:where(a){text-decoration:none;}&:where(a)::after{content:\"\";display:inline-block;width:0.75em;height:0.75em;margin-left:0.5em;vertical-align:-0.05em;background-color:currentColor;mask:var(--emma-icon-chevron-right) center/contain no-repeat;}"
+	}
+}

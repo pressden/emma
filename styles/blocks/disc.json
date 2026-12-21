@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Circle",
+	"slug": "disc",
+	"blockTypes": [
+		"core/group"
+	],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|white"
+		},
+		"border": {
+			"radius": "50%"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|50",
+				"bottom": "var:preset|spacing|50",
+				"left": "var:preset|spacing|50",
+				"right": "var:preset|spacing|50"
+			}
+		},
+		"css": "aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;"
+	}
+}

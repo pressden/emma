@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Pills",
+	"slug": "pills",
+	"blockTypes": [
+		"core/tag-cloud",
+		"core/post-terms",
+		"core/list"
+	],
+	"styles": {
+		"css": "list-style:none;& li{display:inline;}& a{display:inline-block;margin:0 0.5rem 0.5rem 0;padding:0.4rem 1.25rem;border:1px solid var(--wp--preset--color--gray-400);border-radius:999px;background:var(--wp--preset--color--white);color:var(--wp--preset--color--secondary);font-family:var(--wp--preset--font-family--ui);font-size:var(--wp--preset--font-size--tiny) !important;text-decoration:none;}& a:hover{border-color:currentColor;}& .wp-block-post-terms__separator{display:none;}",
+		"spacing": {
+			"padding": {
+				"left": "0"
+			}
+		}
+	}
+}

@@ -1,0 +1,7 @@
+// Icon-only search toggles (header, overlay) stay plain;
+// full search forms keep the theme button style.
+.wp-block-search__button-only .wp-block-search__button {
+	padding: 0.5rem;
+	color: inherit;
+	background: none;
+}
