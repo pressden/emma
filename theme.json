@@ -489,6 +489,11 @@
 			"area": "navigation-overlay",
 			"name": "navigation-overlay",
 			"title": "Navigation Overlay"
+		},
+		{
+			"area": "navigation-overlay",
+			"name": "navigation-overlay-split",
+			"title": "Navigation Overlay with two menus"
 		}
 	]
 }

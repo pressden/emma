@@ -5,7 +5,7 @@
  * Categories: header
  * Block Types: core/template-part/header
  * Viewport width: 1280
- * Description: A sticky header with a utility bar (menu and call to action), the site title, and two menus separated by a divider. Below the tablet breakpoint the second menu hides and the overlay menu takes over, so give the overlay every link.
+ * Description: A sticky header with a utility bar (menu and call to action), the site title, and two menus separated by a divider. Below the tablet breakpoint the second menu hides and the overlay menu takes over, which shows both.
  *
  * @package Emma
  * @since 3.0.0
@@ -33,7 +33,7 @@
 <div class="wp-block-group alignfull has-primary-color has-white-background-color has-text-color has-background" style="border-bottom-color:var(--wp--preset--color--gray-400);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--style--root--padding-right);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--style--root--padding-left)"><!-- wp:site-title {"level":0,"fontSize":"small","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.15em","fontWeight":"400"},"elements":{"link":{"color":{"text":"var:preset|color|primary"},"typography":{"textDecoration":"none"}}}}} /-->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Navigation and Search', 'Name of the group holding the navigation and search', 'emma' ); ?>"},"style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"right"}} -->
-<div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay","icon":"menu","textColor":"secondary","fontSize":"tiny","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"700"},"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"flex","justifyContent":"right","flexWrap":"nowrap"},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'emma' ); ?>"} /-->
+<div class="wp-block-group"><!-- wp:navigation {"overlay":"navigation-overlay-split","icon":"menu","textColor":"secondary","fontSize":"tiny","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"700"},"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"flex","justifyContent":"right","flexWrap":"nowrap"},"ariaLabel":"<?php echo esc_attr_x( 'Primary', 'Accessible name of the main site navigation', 'emma' ); ?>"} /-->
 
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Secondary Navigation', 'Name of the group holding the second header menu', 'emma' ); ?>","blockVisibility":{"viewport":{"mobile":false,"tablet":false}}},"style":{"border":{"left":{"color":"var:preset|color|gray-400","width":"1px"}},"spacing":{"padding":{"left":"var:preset|spacing|60"}}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group" style="border-left-color:var(--wp--preset--color--gray-400);border-left-width:1px;padding-left:var(--wp--preset--spacing--60)"><!-- wp:navigation {"overlayMenu":"never","textColor":"primary","fontSize":"tiny","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"700"},"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"flex","justifyContent":"right","flexWrap":"nowrap"},"ariaLabel":"<?php echo esc_attr_x( 'Secondary', 'Accessible name of the second header navigation', 'emma' ); ?>"} /--></div>
