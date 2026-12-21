@@ -57,6 +57,8 @@ The `Sitewide Alerts` bar at the top of the header ships hidden. To post an aler
 
 `settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`; its overlay shows both menus.
 
+When a header menu has more or longer items than fit, a child theme can tighten it with two custom properties on `:root`: `--emma-menu-gap` is the space between items (`spacing-60` by default), and `--emma-menu-wrap: nowrap` keeps each item on one line. If the items still don't fit, raise the `tablet` breakpoint so the overlay takes over sooner. Block spacing set on a menu in the Site Editor wins over `--emma-menu-gap`, and a header saved there before this property existed keeps its own spacing.
+
 Desktop dropdowns are 200px wide, core's default, and longer items wrap. A child theme widens them with `--emma-dropdown-width` on `:root`: a length such as `18rem`, or `max-content` to fit the longest item on one line. Set it on one Navigation block's class to change only that menu.
 
 ### Overlay menu

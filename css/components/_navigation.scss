@@ -1,10 +1,14 @@
-// Menus: dropdown width, the current page mark, and the overlay's slide-in
-// submenu panels.
+// Menus: header item spacing and wrapping, dropdown width, the
+// current page mark, and the overlay's slide-in submenu panels.
 // Panels apply to a menu with the Slide-in Panels style inside an overlay;
 // inc/navigation.php adds the Back labels and the emma-panel-* classes.
 // The custom properties below are the ones to change in a child theme.
 
 :where(:root) {
+	// Space between header menu items: the header patterns' block spacing.
+	--emma-menu-gap: var(--wp--preset--spacing--60);
+	// Set to nowrap to keep each top-level item on one line.
+	--emma-menu-wrap: normal;
 	// At least this wide; max-content fits the longest item on one line.
 	--emma-dropdown-width: 200px;
 	--emma-panels-width: 25rem;
@@ -27,6 +31,13 @@
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.4em;
 	}
+}
+
+// Top-level items of horizontal menus. The overlay sits inside the header's
+// Navigation block, so this checks the list itself, not the block around it.
+.wp-block-navigation__container:not(.is-vertical) > .wp-block-navigation-item > .wp-block-navigation-item__content,
+.wp-block-navigation__container:not(.is-vertical) > .wp-block-page-list > .wp-block-navigation-item > .wp-block-navigation-item__content {
+	white-space: var(--emma-menu-wrap);
 }
 
 // Open dropdowns, in core's three ways of opening them. The doubled class
