@@ -57,6 +57,8 @@ The `Sitewide Alerts` bar at the top of the header ships hidden. To post an aler
 
 `settings.viewport` in `theme.json` holds the breakpoints: `mobile` (600px) and `tablet` (1100px). Navigation menus collapse into the overlay toggle up to `tablet`, and the block visibility controls (hide on mobile/tablet) use the same values, so a child changes both in one place. The split header hides its second menu up to `tablet`; its overlay shows both menus.
 
+Desktop dropdowns are 200px wide, core's default, and longer items wrap. A child theme widens them with `--emma-dropdown-width` on `:root`: a length such as `18rem`, or `max-content` to fit the longest item on one line. Set it on one Navigation block's class to change only that menu.
+
 ### Overlay menu
 
 The overlay is a side panel, full width on phones, and submenus slide in as panels of their own: tapping a parent opens a panel with a Back button, the parent's own link, then its children, to any depth. This is the `Slide-in Panels` style on the Navigation block inside the overlay, and it needs no JavaScript beyond core's. Remove the style to get core's dropdowns back.
