@@ -273,8 +273,8 @@
 			"core/cover": {
 				"spacing": {
 					"padding": {
-						"right": "0",
-						"left": "0"
+						"right": "min(var(--wp--style--root--padding-right), 10%)",
+						"left": "min(var(--wp--style--root--padding-left), 10%)"
 					}
 				},
 				"elements": {
