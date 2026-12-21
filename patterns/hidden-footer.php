@@ -13,8 +13,8 @@
 <!-- wp:group {"metadata":{"name":"<?php echo esc_attr_x( 'Footer', 'Name of the footer group', 'emma' ); ?>"},"align":"full","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}},"spacing":{"padding":{"top":"var:preset|spacing|70","bottom":"var:preset|spacing|60","left":"var(--wp--style--root--padding-left)","right":"var(--wp--style--root--padding-right)"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"primary","textColor":"white","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull has-white-color has-primary-background-color has-text-color has-background has-link-color" style="padding-top:var(--wp--preset--spacing--70);padding-right:var(--wp--style--root--padding-right);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--style--root--padding-left)"><!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|60"}}}} -->
 <div class="wp-block-columns alignwide"><!-- wp:column {"width":"40%"} -->
-<div class="wp-block-column" style="flex-basis:40%"><!-- wp:heading {"textColor":"white","fontSize":"small","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"700"}}} -->
-<h2 class="wp-block-heading has-white-color has-text-color has-ui-font-family has-small-font-size" style="font-weight:700;letter-spacing:0.1em;text-transform:uppercase"><?php echo esc_html_x( 'Connect with us', 'Footer heading above the social links', 'emma' ); ?></h2>
+<div class="wp-block-column" style="flex-basis:40%"><!-- wp:heading {"className":"is-style-eyebrow","textColor":"white"} -->
+<h2 class="wp-block-heading is-style-eyebrow has-white-color has-text-color"><?php echo esc_html_x( 'Connect with us', 'Footer heading above the social links', 'emma' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:social-links {"iconColor":"white","iconColorValue":"#ffffff","className":"is-style-logos-only"} -->
@@ -33,19 +33,19 @@
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"textColor":"white","fontSize":"small","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"700"}}} -->
-<h2 class="wp-block-heading has-white-color has-text-color has-ui-font-family has-small-font-size" style="font-weight:700;letter-spacing:0.1em;text-transform:uppercase"><?php echo esc_html_x( 'Explore', 'Footer menu heading', 'emma' ); ?></h2>
+<div class="wp-block-column"><!-- wp:heading {"className":"is-style-eyebrow","textColor":"white"} -->
+<h2 class="wp-block-heading is-style-eyebrow has-white-color has-text-color"><?php echo esc_html_x( 'Explore', 'Footer menu heading', 'emma' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","fontSize":"small","fontFamily":"ui","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php echo esc_attr_x( 'Explore', 'Accessible name of a footer menu', 'emma' ); ?>"} /--></div>
+<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php echo esc_attr_x( 'Explore', 'Accessible name of a footer menu', 'emma' ); ?>"} /--></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><!-- wp:heading {"textColor":"white","fontSize":"small","fontFamily":"ui","style":{"typography":{"textTransform":"uppercase","letterSpacing":"0.1em","fontWeight":"700"}}} -->
-<h2 class="wp-block-heading has-white-color has-text-color has-ui-font-family has-small-font-size" style="font-weight:700;letter-spacing:0.1em;text-transform:uppercase"><?php echo esc_html_x( 'About', 'Footer menu heading', 'emma' ); ?></h2>
+<div class="wp-block-column"><!-- wp:heading {"className":"is-style-eyebrow","textColor":"white"} -->
+<h2 class="wp-block-heading is-style-eyebrow has-white-color has-text-color"><?php echo esc_html_x( 'About', 'Footer menu heading', 'emma' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:navigation {"overlayMenu":"never","fontSize":"small","fontFamily":"ui","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php echo esc_attr_x( 'About', 'Accessible name of a footer menu', 'emma' ); ?>"} /--></div>
+<!-- wp:navigation {"overlayMenu":"never","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","orientation":"vertical"},"ariaLabel":"<?php echo esc_attr_x( 'About', 'Accessible name of a footer menu', 'emma' ); ?>"} /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
