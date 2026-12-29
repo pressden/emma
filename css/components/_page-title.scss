@@ -1,0 +1,11 @@
+// When a page or post's content starts with a wide or full block, its title
+// widens to the wide width, so it lines up with what's under it (and with the
+// header's logo). Never full width. Keyed on the template's structure: the
+// title in its own group, the content beside it, both inside main.
+.wp-block-group:has(> .wp-block-post-content > :is(.alignwide, .alignfull):first-child) > .wp-block-group:has(> .wp-block-post-title) {
+	max-width: var(--wp--style--global--wide-size);
+
+	> .wp-block-post-title {
+		max-width: var(--wp--style--global--wide-size);
+	}
+}
