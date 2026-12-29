@@ -166,8 +166,8 @@
 		text-transform: inherit;
 	}
 
-	a:hover,
-	button:hover {
+	// As specific as the reset above, so the underline shows.
+	li.wp-block-navigation-item.wp-block-navigation-item > .wp-block-navigation-item__content:hover {
 		text-decoration: underline;
 	}
 
