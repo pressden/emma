@@ -1,4 +1,4 @@
-// Menus: header item spacing and wrapping, dropdown width, the
+// Menus: header item spacing and wrapping, dropdown width and alignment, the
 // current page mark, and the overlay's slide-in submenu panels.
 // Panels apply to a menu with the Slide-in Panels style inside an overlay;
 // inc/navigation.php adds the Back labels and the emma-panel-* classes.
@@ -54,6 +54,23 @@
 
 	&:not(.open-always) .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container {
 		min-width: var(--emma-dropdown-width);
+	}
+}
+
+// Dropdowns open below their item's left edge, even in a right-justified
+// menu, where core pins them to the item's right edge. Top level only, in
+// menus with or without an overlay; deeper flyouts and the open overlay keep
+// core's placement. The doubled class outranks core's rule.
+.wp-block-navigation.wp-block-navigation.items-justified-right {
+
+	> .wp-block-navigation__container,
+	> .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container {
+
+		> .has-child > .wp-block-navigation__submenu-container,
+		> .wp-block-page-list > .has-child > .wp-block-navigation__submenu-container {
+			right: auto;
+			left: -1px;
+		}
 	}
 }
 
